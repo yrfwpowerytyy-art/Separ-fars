@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>سپرِ پارس</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0B100D; color: white; font-family: sans-serif; }
+    #log { position: fixed; top: 0; left: 0; right: 0; bottom: 0; padding: 10px; overflow: auto; white-space: pre-wrap; background: rgba(0,0,0,0.8); }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div id="log"></div>
+  <script>
+    const log = document.getElementById('log');
+    function append(msg) { log.textContent += msg + '\n'; }
+    window.onerror = function(msg, src, line, col, err) {
+      append('❌ onerror: ' + msg);
+      if (err) append(err.stack);
+      return true;
+    };
+    append('✅ starting...');
+  </script>
+  <script src="godot.js?v=1"></script>
+  <script>
+    append('📦 creating Engine...');
+    try {
+      const engine = new Engine({
+        executable: 'godot',
+        mainPack: 'godot.pck',
+        unloadAfterInit: false
+      });
+      append('🚀 calling startGame...');
+      engine.startGame().then(
+        ()=>append('✅ started!'),
+        e=>append('❌ startGame: '+e.message+'\n'+e.stack)
+      );
+    } catch(e) {
+      append('❌ init: '+e.message+'\n'+e.stack);
+    }
+  </script>
+</body>
+</html>

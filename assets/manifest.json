@@ -1,0 +1,20 @@
+{
+  "menu-bg": {
+    "file": "menu-bg.png",
+    "mime": "image/png",
+    "size": 1661754,
+    "mtime": 1797968074205.989
+  },
+  "hero-jet": {
+    "file": "hero-jet.png",
+    "mime": "image/png",
+    "size": 1092247,
+    "mtime": 1797968078929.989
+  },
+  "shop-bg": {
+    "file": "shop-bg.png",
+    "mime": "image/png",
+    "size": 1713406,
+    "mtime": 1798095450813.142
+  }
+}

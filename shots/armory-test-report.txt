@@ -1,0 +1,64 @@
+FAIL 568x320 armory layout (hangar GLB + model) :: chips vertical position, panel width ratio 0.282, buy overlaps chips, next arrow not at left of stage 385, nav not centered on focus (175 vs 185) | panel=160x150 (28.2%) chips=186x170 stripH=58 dist=12 load=15s
+PASS 568×320 buy confirmation sheet fits inside viewport :: {"open":true,"l":94,"r":474,"t":46.078125,"b":273.921875,"scroll":false,"vals":"226/226"}
+PASS 568×320 Escape closes buy dialog first (armory stays open)
+PASS 568x320 zero console errors
+FAIL 640x360 armory layout (hangar GLB + model) :: chips vertical position, panel width ratio 0.266, buy overlaps chips, next arrow not at left of stage 446, nav not centered on focus (195 vs 211), card height out of range 58 | panel=170x190 (26.6%) chips=217x186 stripH=58 dist=12 load=3s
+PASS 640x360 zero console errors
+FAIL 844x390 armory layout (hangar GLB + model) :: next arrow not at left of stage 622.1, nav not centered on focus (210 vs 180), card height out of range 58 | panel=180x220 (21.3%) chips=314x94 stripH=58 dist=12 load=4s
+PASS 844 detail panel scrolls to details :: {"top":260,"max":414}
+PASS 844x390 zero console errors
+FAIL 1280x720 armory layout (hangar GLB + model) :: next arrow not at left of stage 975.6, nav not centered on focus (375 vs 340), card height out of range 68 | panel=230.4x524 (18.0%) chips=506.8x102 stripH=68 dist=3.68 load=4s
+PASS 1280x720 zero console errors
+PASS lazy: viewer module / armory models / hangar GLB not requested before armory opens :: {"lazyBefore":{"viewer":false,"armoryLoaded":false},"reqsBefore":[]}
+PASS first open loads viewer + hangar GLB once, Three.js module fetched once total :: ["/js/armory-viewer.js","/vendor/three.module.min.js","/js/armory-models.js","/js/armory-f14.js","/js/armory-missiles.js","/assets/hangar/hangar_environment.glb"]
+PASS category chips filter 5/5/5 and select the first item :: {"fCur":{"id":"f14","chip":"fighters","tag":"جنگنده‌ها","filters":"fighters"},"mCur":{"id":"fattah","tag":"موشک‌ها","price":"۱٬۱۵۰ سکه","h3":"","bars":3,"gold":1},"nCur":{"id":"ym3","tag":"مین‌ها","h3":"YM-III مین ضدتانک"}}
+PASS fattah feature bars derive from its own data (speed 100% gold, range 56%, warhead 40%) :: [{"k":"سرعت (اعلام ایران)","v":"۱۳ تا ۱۵ ماخ","bar":100,"gold":true},{"k":"بُرد","v":"۱٬۴۰۰ km","bar":56,"gold":false},{"k":"سرجنگی","v":"۳۵۰ تا ۴۵۰ کیلوگرم","bar":40,"gold":false},{"k":"پیشرانه","v":"مرحلهٔ ۱ جامد + مرحلهٔ ۲ با موتور کوچک و نازل متحرک","bar":null,"gold":false},{"k":"هدایت","v":"کلاهک مانورپذیر (MaRV) با کنترل بردار رانش","bar":null,"gold":false},{"k":"دقت","v":"اعلام‌نشده","bar":null,"gold":false}]
+PASS all 15 weapons open panel from existing data (specs, rows, sources, photo, price, tag, bars) :: []
+FAIL all 15 weapon models fit inside the free stage region and fill it (no clipping, no camera under floor) :: rect={"l":198,"r":836,"t":152,"b":208} [{"id":"f4","inside":false,"fillW":0.13,"fillH":1.07,"dist":12,"camY":3.37,"minX":0.111,"maxX":0.301,"minY":-0.063,"maxY":0.244},{"id":"su24","inside":false,"fillW":0.13,"fillH":1.01,"dist":12,"camY":3.24,"minX":0.113,"maxX":0.315,"minY":-0.053,"maxY":0.237},{"id":"kowsar","inside":false,"fillW":0.11,"fillH":0.99,"dist":12,"camY":3.15,"minX":0.129,"maxX":0.3,"minY":-0.047,"maxY":0.237},{"id":"ym3","inside":false,"fillW":0.17,"fillH":1.49,"dist":12,"camY":5.98,"minX":0.089,"maxX":0.341,"minY":-0.189,"maxY":0.24},{"id":"maham1","inside":false,"fillW":0.19,"fillH":1.96,"dist":12,"camY":4.9,"minX":0.085,"maxX":0.374,"minY":-0.203,"maxY":0.36},{"id":"maham2","inside":false,"fillW":0.19,"fillH":1.42,"dist":12,"camY":3.7,"minX":0.083,"maxX":0.375,"minY":-0.147,"maxY":0.262},{"id":"maham3","inside":false,"fillW":0.19,"fillH":2.05,"dist":12,"camY":4.46,"minX":0.083,"maxX":0.375,"minY":-0.214,"maxY":0.374},{"id":"sadaf2","inside":false,"fillW":0.19,"fillH":1.99,"dist":12,"camY":4.68,"minX":0.085,"maxX":0.374,"minY":-0.212,"maxY":0.359}]
+PASS switching weapon swaps only the model (same hangar root, new raw model, GLB not requested again) :: {"envBefore":{"envUuid":"76562faf-9e3b-491d-b541-9c48a7806a06","rawUuid":"0d64cd27-5da2-451b-bfa3-a53cb4a72efd","glb":"76562faf-9e3b-491d-b541-9c48a7806a06"},"envAfter":{"envUuid":"76562faf-9e3b-491d-b541-9c48a7806a06","rawUuid":"722a1af8-b769-4ed9-ab68-e914af9a129a","envState":"ready","cur":"fattah"},"glbBefore":1,"glbAfterSwitch":1}
+PASS circular prev/next buttons switch weapons :: kheibar → fattah
+PASS arrow keys move next/previous (RTL) :: kheibar → fattah
+PASS drag rotates the model (theta/phi) :: {"rot0":{"theta":0.9199999999999999,"phi":0.30000000000000004,"zoom":1,"baseTheta":0.9199999999999999,"basePhi":0.30000000000000004},"rot1":{"theta":0.37400000000000005,"phi":0.20640000000000003}}
+PASS wheel zooms in/out within clamp [0.62, 1.28] :: {"zoomIn":{"z":0.62},"zoomOut":{"z":1.28}}
+PASS two-finger pinch zooms the model :: {"z0":1.28,"z1":0.62,"pointers":0}
+PASS reset button restores base view :: {"dTheta":0,"dZoom":0,"dPhi":0}
+PASS auto-rotate toggle flips state/label and back :: {"pressed":"false","txt":"چرخش خودکارخاموش","auto":false,"vAuto":false}
+PASS auto-rotate slowly turns the view after idle pause :: 0.920 → 1.080
+PASS mouse wheel over strip scrolls it horizontally :: {"s0":-236,"s1":-346}
+PASS buy opens confirmation dialog with correct price/have/left and focus inside :: {"open":true,"aria":"false","title":"خرید اف-۱۴ تامکت","price":"۲٬۴۰۰ سکه","have":"۲٬۵۰۰ سکه","left":"۱۰۰ سکه","ok":"تأیید و خرید","okDisabled":false,"cancel":"انصراف","rect":[232,89.078125,612,316.921875],"scroll":false,"focus":"buyCancel","buyOpen":true,"fine":"پرداخت فقط با سکهٔ درون‌بازی انجام می‌شود؛ پول واقعی مصرف نمی‌شود."}
+PASS cancel closes dialog with no purchase and focus restored
+PASS Escape closes buy dialog first, armory stays open
+PASS backdrop tap cancels purchase
+PASS confirm purchase f14: 2500→100, owned saved, dialog closes, strip/panel/buy/wallet synced, toast :: {"coins":100,"owned":["f14"],"saved":{"commander":"فرمانده","coins":100,"gems":12,"level":1,"xp":22,"settings":{"quality":"auto","sound":true,"vibrate":true},"stats":{"launchesSeen":0,"flybysSeen":0},"owned":["f14"]},"header":"۱۰۰","wallet":"۱۰۰","dialogOpen":false,"buyOpen":false,"buyDisabled":true,"buyTxt":"در اختیار شماست","buyCls":"arm-buy-btn is-owned is-bought","cardCls":"arm-card is-active is-owned","cardBadge":"در اختیار","cardPrice":"در زرادخانه","badge":"در اختیار شما","badgeOwned":true,"toast":"«اف-۱۴ تامکت» به زرادخانه اضافه شد"}
+PASS too expensive: buy disabled with shortage text, no dialog/purchase :: {"poor":{"txt":"کمبود ۲٬۰۰۰ سکه","disabled":true,"cls":"arm-buy-btn is-poor","price":"۲٬۱۰۰ سکه","h3":"میکویان MiG-29A/UB"},"poorAfter":{"coins":100,"owned":1,"dialog":false}}
+PASS purchase persists after reload :: {"coins":100,"owned":["f14"],"header":"۱۰۰"}
+PASS after reload: owned weapon marked in strip/panel, buy shows owned :: {"owned":true,"badge":"در اختیار","price":"در زرادخانه","cur":"f14","buy":"در اختیار شماست","buyDis":true,"panelBadge":"در اختیار شما"}
+PASS after reload: unaffordable weapon still shows shortage
+PASS back button closes armory and disposes viewer/WebGL resources :: {"pre":{"hadViewer":true},"afterClose":{"open":false,"viewer":null,"lc":{"dispose":1,"loss":1},"stageHasViewer":false,"fbHidden":true,"loadHidden":true,"envErrHidden":true,"phase":"فاز ۲ از ۳ — زرادخانه"}}
+PASS settings reset restores coins/owned and closes modal
+PASS reset reflected in armory (wallet, card, panel, buy button) :: {"wallet":"۲٬۵۰۰","f14Owned":false,"badge":false,"cardPrice":"۲٬۴۰۰ سکه","buy":"خرید و افزودن","buyDis":false,"cur":"f14","panelBadge":"خریدنی"}
+PASS reopening builds a fresh viewer without re-downloading viewer module or hangar GLB :: {"glbBeforeCycle":2,"glbAfterReopen":2,"viewerReqsBefore":2,"viewerReqsAfter":2}
+PASS Escape in detail closes armory; hidden/inert; viewer released; phase restored :: {"open":false,"vis":"hidden","pe":"none","aria":"true","phase":"فاز ۲ از ۳ — زرادخانه","viewer":null,"flight":false}
+PASS interaction session zero console errors
+FAIL GLB failure: understandable Persian banner + retry, weapon model still rendered, loading hidden :: {"envErrShown":true,"envErrHidden":false,"loadHidden":true,"fbHidden":true,"hasViewer":true,"raw":true,"bgNull":true,"envErrState":"error","txt":"محیط آشیانه بارگذاری نشد مدل سلاح نمایش داده می‌شود، اما صحنهٔ سه‌بعدی آشیانه در دسترس نیست. اتصال یا حافظهٔ دستگاه را بررسی کن. تلاش دوباره برای بارگذاری آشیانه","errRect":[292,116,652,274],"retryRect":[395,229,549,257],"focus":[200,152,182],"buyRect":[295,212,549,260],"bgOk":true}
+PASS retry button reloads hangar and recovers (background, env root, overlays cleared) :: {"retryState":{"envState":"ready","envErrHidden":true,"loadHidden":true,"bgHex":"0c100e","envRoot":true,"raw":true,"hasViewer":true},"glbHits":2}
+PASS env-error session: only the expected network failure was logged
+PASS loading overlay shows spinner + Persian status while hangar GLB streams and background stays transparent :: {"loading":true,"loadHidden":false,"txt":"در حال آماده‌سازی آشیانه… نمای سه‌بعدی و مدل سلاح بارگذاری می‌شود","spinAnim":"armSpin","envState":"loading","bgNull":true,"fbHidden":true,"envErrHidden":true,"loadRect":[220,186,624,204],"focus":[200,152,182],"bgOk":true,"hit":true}
+PASS loading overlay disappears when hangar is ready :: {"envState":"ready","loadHidden":true,"bgObj":true,"raw":true}
+PASS loading session zero console errors
+FAIL WebGL unavailable: Persian fallback with reference art, retry, no overlap, rest of armory usable :: fallback controls clipped, fallback content overflows its box | {"fr":{"l":292,"t":178,"r":652,"b":212,"w":360,"h":34},"img":{"l":633,"t":194,"r":635,"b":196,"w":2,"h":2},"broken":true,"viewerNull":true,"hidden":false,"hasFallback":true}
+PASS fallback: switching weapon updates reference art, panel and price :: {"id":"fattah","src":"http://127.0.0.1:8790/assets/weapons/opt/fattah-render.webp?v=1798101769441","price":"۱٬۱۵۰ سکه","h3":"فتاح-۱ فراصوت"}
+PASS fallback: retry without WebGL returns cleanly to the fallback :: {"broken":true,"hidden":false,"imgOk":true,"cur":"fattah"}
+FAIL 568×320 WebGL fallback fits without overflow or UI overlap :: {"fr":{"l":16,"t":143,"r":376,"b":177,"w":360,"h":34},"im":{"l":357,"t":159,"r":359,"b":161,"w":2,"h":2},"btn":{"l":288,"t":198,"r":350,"b":224,"w":62,"h":26},"panel":{"l":12,"t":50,"r":172,"b":200,"w":160,"h":150},"strip":{"l":10,"t":254,"r":558,"b":326,"w":548,"h":72},"buy":{"l":185,"t":146,"r":383,"b":190,"w":199,"h":44},"overflow":true,"hidden":false}
+PASS fallback session has no uncaught page errors
+PASS health: version 0.7, phase 2 :: {"ok":true,"app":"separ-pars","phase":2,"version":"0.7"}
+PASS index keeps v=0.7 cache-busting, footer ۰.۷, and new armory structure hooks
+PASS hangar GLB served as model/gltf-binary, valid glTF v2, cacheable, ~1.6MB :: {"status":200,"ct":"model/gltf-binary","cc":"public, max-age=86400","bytes":1616252,"magic":"glTF","version":2}
+PASS 6 supplied textures are preprocessed to WebP under assets/hangar/tex :: [["floor_tile","287KB"],["wall_bay","56KB"],["diamond_tile","242KB"],["hazard_tile","270KB"],["metal_plate","60KB"],["olive_panel","46KB"]]
+FAIL uploaded texture ZIP preserved untouched in assets/files :: {"found":false,"bytes":0,"status":0}
+PASS weapon data intact: 15 systems, 3 categories, existing prices/specs/sources/renders :: {"bad":[],"prices":{"f14":2400,"mig29":2100,"f4":1900,"su24":2050,"kowsar":1600,"fattah":1150,"kheibar":950,"emad":900,"sejjil":1000,"soumar":800,"ym3":350,"maham1":480,"maham2":650,"maham3":700,"sadaf2":520}}
+PASS no old neon/cyan/blue remnants in CSS/HTML; palette tokens present :: {"foundCss":[],"foundHtml":[]}
+PASS viewer implementation: GLTFLoader + hangar GLB, vertex-fit framing, view offset, dispose/context-loss, no old ring/blue lights
+PASS deliverable files exist (GLB, .blend, 6 WebP textures, Blender/prep tools, vendored GLTFLoader, viewer)
+
+==== ARMORY TEST: 53 passed, 9 failed, 62 total ====

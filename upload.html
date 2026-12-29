@@ -1,0 +1,1582 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111512">
+<title>سپرِ پارس | آپلود عکس‌ها، فایل‌ها و توضیح شما</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23111512'/%3E%3Cpath d='M32 7l19 6.2v15.6c0 11.5-7.7 19.8-19 24.2C20.7 48.6 13 40.3 13 28.8V13.2z' fill='none' stroke='%23B49A69' stroke-width='3'/%3E%3Cpath d='M32 18l2.4 8.6v4.2l11.6 7v3.2l-11.6-3.8-.8 6.6 4.4 2.8v2.4L32 46.8l-6 2.2v-2.4l4.4-2.8-.8-6.6-11.6 3.8v-3.2l11.6-7v-4.2z' fill='%23A9BA98'/%3E%3C/svg%3E">
+<style>
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/fonts/Vazirmatn-Arabic.woff2') format('woff2');
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/fonts/Vazirmatn-Latin.woff2') format('woff2');
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  src: url('/fonts/NotoKufiArabic-Ar.woff2') format('woff2');
+  font-weight: 400 900; font-style: normal; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  src: url('/fonts/NotoKufiArabic-Lat.woff2') format('woff2');
+  font-weight: 400 900; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ============================================================
+   سپرِ پارس — مرکز تصاویر (نسخهٔ ۰.۷)
+   همان سیستم طراحی منو/زرادخانه: زغالی + خزه/زیتونی + طلایی مات
+   ============================================================ */
+:root {
+  --bg: #111512;
+  --bg-deep: #0C100D;
+  --graphite: #171C19;
+  --panel: #222B24;
+  --moss: #303B32;
+  --olive: #596B50;
+  --olive-d: #414D3F;
+  --olive-l: #8FA27E;
+  --olive-line: #6E8162;
+  --gold: #B49A69;
+  --gold-hi: #CBB78C;
+  --text: #E3E6DF;
+  --text-2: #A0A89F;
+  --text-3: #7E877D;
+  --line: #3A443B;
+  --line-soft: rgba(168, 180, 162, 0.14);
+  --danger-hi: #C98474;
+  --font: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  --font-title: 'Noto Kufi Arabic', 'Vazirmatn', sans-serif;
+  --r-sm: 8px;
+  --r-md: 11px;
+  --r-lg: 14px;
+  --st: env(safe-area-inset-top, 0px);
+  --sb: env(safe-area-inset-bottom, 0px);
+  --sr: env(safe-area-inset-right, 0px);
+  --sl: env(safe-area-inset-left, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+html { background: #0D110E; }
+body {
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.8;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(75% 42% at 88% 0%, rgba(180, 154, 105, 0.09) 0%, transparent 62%),
+    radial-gradient(64% 46% at 4% 100%, rgba(89, 107, 80, 0.16) 0%, transparent 64%),
+    linear-gradient(180deg, #141915 0%, #111512 34%, #0D110E 100%);
+  background-attachment: fixed;
+}
+/* faint command-grid atmosphere, faded toward the bottom */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(227, 230, 223, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(227, 230, 223, 0.028) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(92% 68% at 50% 0%, #000 0%, transparent 76%);
+  mask-image: radial-gradient(92% 68% at 50% 0%, #000 0%, transparent 76%);
+}
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: calc(var(--st) + 16px) calc(var(--sr) + 16px) calc(var(--sb) + 36px) calc(var(--sl) + 16px);
+}
+a { color: #C6D2BC; text-decoration: none; }
+::selection { background: rgba(180, 154, 105, 0.28); color: #F4F6F0; }
+:focus-visible { outline: 2px solid #A9BA98; outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* ---------- header: brand (right) + back (left) ---------- */
+.head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.u-brand { display: inline-flex; align-items: center; gap: 9px; min-width: 0; color: var(--text); }
+.u-crest {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--gold);
+  background: linear-gradient(180deg, rgba(34, 43, 36, 0.92) 0%, rgba(23, 28, 25, 0.92) 100%);
+  border: 1px solid rgba(180, 154, 105, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.u-crest svg { width: 27px; height: 27px; }
+.u-crest .shield { stroke: currentColor; }
+.u-brand-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.u-brand-txt b { font-family: var(--font-title); font-size: 16.5px; font-weight: 700; color: #F0F2EB; white-space: nowrap; }
+.u-brand-txt small { font-size: 11px; color: var(--text-2); white-space: nowrap; }
+.back {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(23, 28, 25, 0.8);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+}
+.back svg { width: 15px; height: 15px; color: var(--olive-l); }
+.back:hover { background: var(--panel); border-color: var(--olive-line); }
+.back:active { transform: translateY(1px); }
+
+/* ---------- hero copy ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 2px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: #D8C6A2;
+  border: 1px solid rgba(180, 154, 105, 0.3);
+  border-radius: 8px;
+  background: rgba(180, 154, 105, 0.09);
+  white-space: nowrap;
+}
+.tag::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); opacity: 0.85; }
+h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-title);
+  font-size: clamp(26px, 6.2vw, 34px);
+  font-weight: 700;
+  line-height: 1.5;
+  color: #F0F2EB;
+  text-wrap: balance;
+}
+.lead { margin: 0 0 18px; max-width: 66ch; font-size: 13.5px; line-height: 1.95; color: #B4BCB2; }
+.lead b { color: #DDE5D4; font-weight: 700; }
+
+/* ---------- 4-step briefing ---------- */
+.how {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, rgba(34, 43, 36, 0.72) 0%, rgba(23, 28, 25, 0.82) 100%);
+  box-shadow: inset 0 1px 0 rgba(227, 230, 223, 0.04), 0 16px 36px -30px #000;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: #B9C1B7;
+}
+.how li { display: flex; align-items: flex-start; gap: 10px; }
+.how li > b {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-title);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: #E8EEE1;
+  background: linear-gradient(180deg, #5E7054 0%, #465540 100%);
+  border: 1px solid rgba(169, 186, 152, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.how li span { flex: 1; min-width: 0; }
+/* inline emphasis inside a step: plain coloured text, never a badge */
+.how li span b { background: transparent; color: #DCE5D3; font-weight: 700; }
+
+/* section label above the slot cards */
+.sec-head { display: flex; align-items: center; gap: 10px; margin: 4px 0 10px; }
+.sec-k { font-family: var(--font-title); font-size: 12px; font-weight: 600; color: #B9C3B3; white-space: nowrap; }
+.sec-line { flex: 1; height: 1px; background: linear-gradient(to left, rgba(180, 154, 105, 0.3), transparent); }
+
+/* ---------- cards (slot cards + inbox share the surface) ---------- */
+.cards { display: flex; flex-direction: column; gap: 16px; }
+.card, .inbox {
+  position: relative;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, rgba(34, 43, 36, 0.9) 0%, rgba(23, 28, 25, 0.94) 100%);
+  box-shadow: inset 0 1px 0 rgba(227, 230, 223, 0.045), 0 22px 44px -30px rgba(0, 0, 0, 0.95);
+  overflow: hidden;
+}
+.card::before, .inbox::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 64px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(180, 154, 105, 0), var(--gold));
+  opacity: 0.85;
+}
+.card-head { display: flex; align-items: flex-start; gap: 11px; padding: 15px 15px 10px; }
+.card-num {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-title);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold-hi);
+  background: rgba(180, 154, 105, 0.1);
+  border: 1px solid rgba(180, 154, 105, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.card-head > div, .inbox-head > div { flex: 1; min-width: 0; }
+.card-head h2, .inbox-head h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #F0F2EB;
+}
+.card-head .sub, .inbox-head .sub { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--text-2); line-height: 1.8; }
+.specs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 15px 13px; }
+.specs span {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: #C5CFBE;
+  border: 1px solid rgba(168, 180, 162, 0.14);
+  border-radius: 8px;
+  padding: 1px 9px;
+  background: rgba(48, 59, 50, 0.46);
+  white-space: nowrap;
+}
+
+/* prompt + copy */
+.sect { padding: 0 15px 14px; }
+.sect-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+.sect-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #C9D3C2; letter-spacing: 0.1px; }
+.sect-lbl::before { content: ''; width: 5px; height: 5px; border-radius: 1.5px; background: var(--gold); transform: rotate(45deg); opacity: 0.85; }
+.copy-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  color: #E4EAE0;
+  background: linear-gradient(180deg, rgba(65, 77, 63, 0.92) 0%, rgba(48, 59, 50, 0.92) 100%);
+  border: 1px solid rgba(143, 162, 126, 0.34);
+  border-radius: 9px;
+  touch-action: manipulation;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.1s ease;
+}
+.copy-btn:hover { border-color: var(--olive-line); background: linear-gradient(180deg, rgba(84, 100, 77, 0.95) 0%, rgba(59, 72, 55, 0.95) 100%); }
+.copy-btn:active { transform: translateY(1px); }
+.copy-btn.done { color: #E7D9BB; border-color: rgba(180, 154, 105, 0.5); background: rgba(180, 154, 105, 0.12); }
+.prompt {
+  margin: 0;
+  padding: 11px 12px;
+  max-height: 172px;
+  overflow-y: auto;
+  font-family: 'Vazirmatn', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: #C7D0C2;
+  background: var(--bg-deep);
+  border: 1px solid rgba(168, 180, 162, 0.12);
+  border-radius: 10px;
+  direction: ltr;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+  scrollbar-width: thin;
+  scrollbar-color: #46533F transparent;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.prompt::-webkit-scrollbar { width: 6px; }
+.prompt::-webkit-scrollbar-thumb { background: #46533F; border-radius: 6px; }
+.negative { margin: 8px 0 0; font-size: 11.5px; color: var(--text-2); line-height: 1.85; }
+.negative code {
+  direction: ltr;
+  unicode-bidi: embed;
+  display: inline;
+  font-family: 'Vazirmatn', ui-monospace, monospace;
+  font-size: 10.5px;
+  color: #B9C6B1;
+  background: rgba(48, 59, 50, 0.42);
+  border: 1px solid rgba(168, 180, 162, 0.1);
+  border-radius: 6px;
+  padding: 0 5px;
+}
+.tips { margin: 9px 0 0; padding: 0; list-style: none; font-size: 11.5px; color: var(--text-2); line-height: 1.85; display: flex; flex-direction: column; gap: 2px; }
+.tips li { position: relative; padding-inline-start: 14px; }
+.tips li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 0.85em;
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  opacity: 0.6;
+}
+
+/* upload strip inside each slot card */
+.upload { border-top: 1px solid var(--line-soft); padding: 12px 15px 14px; background: rgba(12, 16, 13, 0.38); }
+.file-state { display: flex; align-items: center; gap: 11px; min-height: 46px; }
+.thumb {
+  flex: 0 0 92px;
+  width: 92px;
+  height: 56px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(168, 180, 162, 0.16);
+  background: var(--bg-deep);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+  display: none;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.filled .thumb { display: block; }
+.state-txt { flex: 1; min-width: 0; }
+.state-txt b { display: block; font-size: 13px; font-weight: 600; color: #E9EDE5; line-height: 1.6; }
+.state-txt small { display: block; font-size: 11px; color: var(--text-3); line-height: 1.65; overflow-wrap: anywhere; }
+.empty .state-txt b { color: #AFB8AD; }
+.state-mark {
+  flex: 0 0 auto;
+  padding: 2px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 180, 162, 0.18);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.empty .state-mark { color: var(--text-3); background: rgba(48, 59, 50, 0.3); }
+.filled .state-mark { color: #E1E9D9; background: rgba(89, 107, 80, 0.32); border-color: rgba(143, 162, 126, 0.42); }
+.upload-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.pick, .remove-btn {
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 10px 16px;
+  line-height: 1.4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  touch-action: manipulation;
+  transition: filter 0.15s ease, transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.pick {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 170px;
+  color: #F4F6F0;
+  background: linear-gradient(180deg, #677B5D 0%, #596B50 52%, #4B5C44 100%);
+  border: 1px solid rgba(203, 214, 186, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 12px 24px -16px rgba(0, 0, 0, 0.9);
+}
+.pick:hover { filter: brightness(1.06); }
+.pick.busy { opacity: 0.6; pointer-events: none; }
+.pick input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.remove-btn {
+  display: none;
+  color: #DCA697;
+  background: rgba(138, 75, 64, 0.16);
+  border: 1px solid rgba(201, 132, 116, 0.36);
+}
+.remove-btn:hover { background: rgba(138, 75, 64, 0.26); border-color: rgba(201, 132, 116, 0.55); }
+.filled .remove-btn { display: inline-flex; }
+.pick:active, .remove-btn:active { transform: translateY(1px); }
+.progress { height: 4px; margin-top: 10px; border-radius: 999px; background: rgba(12, 16, 13, 0.7); border: 1px solid rgba(168, 180, 162, 0.08); overflow: hidden; display: none; }
+.progress.on { display: block; }
+.progress i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #596B50 0%, #A9BA98 100%); transition: width 0.15s linear; }
+.msg { margin-top: 8px; font-size: 12px; font-weight: 600; min-height: 0; display: none; line-height: 1.75; }
+.msg.show { display: block; }
+.msg.err { color: #D9947F; }
+.msg.ok { color: #A9BA98; }
+.msg.info { color: #C9D1C4; }
+
+/* ---------- note editor under each uploaded image ---------- */
+.note-box {
+  position: relative;
+  margin-top: 12px;
+  padding: 11px 12px 12px;
+  border: 1px solid rgba(168, 180, 162, 0.14);
+  border-radius: 12px;
+  background: rgba(12, 16, 13, 0.48);
+}
+.card .note-box { display: none; }
+.card.filled .note-box { display: block; }
+.note-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(180, 154, 105, 0), var(--gold));
+  opacity: 0.72;
+}
+.note-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
+.note-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: #E2E9DC; }
+.note-lbl::before { content: ''; width: 6px; height: 6px; border-radius: 2px; background: var(--gold); opacity: 0.85; transform: rotate(45deg); }
+.note-state { font-size: 11px; font-weight: 500; color: var(--text-3); white-space: nowrap; }
+.note-state.ok { color: #A9BA98; }
+.note-state.err { color: #D9947F; }
+.note-input {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: #E9EDE5;
+  background: var(--bg-deep);
+  border: 1px solid rgba(168, 180, 162, 0.18);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  text-align: right;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.note-input:focus { border-color: var(--olive-line); box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3), 0 0 0 3px rgba(89, 107, 80, 0.22); }
+.note-input::placeholder { color: #6F7A6E; }
+.note-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.note-hint { flex: 1 1 170px; font-size: 11px; color: var(--text-3); line-height: 1.75; }
+.note-save {
+  flex: 0 0 auto;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #F4F6F0;
+  background: linear-gradient(180deg, #677B5D 0%, #596B50 52%, #4B5C44 100%);
+  border: 1px solid rgba(203, 214, 186, 0.24);
+  border-radius: 9px;
+  padding: 8px 16px;
+  line-height: 1.4;
+  white-space: nowrap;
+  touch-action: manipulation;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+.note-save:hover { filter: brightness(1.06); }
+.note-save:active { transform: translateY(1px); }
+.note-save:disabled { opacity: 0.55; }
+
+/* ---------- inbox: any extra image, each with its own instruction under it ---------- */
+.inbox { margin-top: 22px; }
+.inbox-head { display: flex; align-items: flex-start; gap: 11px; padding: 15px 15px 10px; }
+.inbox-upload { padding: 2px 15px 14px; }
+.inbox-upload .pick { min-width: 200px; }
+.inbox-upload .inbox-hint { display: block; margin-top: 9px; font-size: 11px; color: var(--text-3); line-height: 1.8; }
+.inbox-list { display: flex; flex-direction: column; gap: 14px; padding: 0 15px 15px; }
+.inbox-list:empty { padding-bottom: 0; }
+.inbox-empty {
+  margin: 0 15px 15px;
+  padding: 18px 14px;
+  border: 1px dashed rgba(168, 180, 162, 0.18);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-3);
+  background: rgba(12, 16, 13, 0.28);
+}
+.inbox-empty[hidden] { display: none; }
+.inbox-item, .file-item { border: 1px solid rgba(168, 180, 162, 0.12); border-radius: 12px; overflow: hidden; background: rgba(12, 16, 13, 0.5); }
+.inbox-item.fresh, .file-item.fresh { animation: ibFresh 1.4s ease; }
+@keyframes ibFresh {
+  0% { border-color: rgba(180, 154, 105, 0.75); box-shadow: 0 0 0 3px rgba(180, 154, 105, 0.16); }
+  100% { border-color: rgba(168, 180, 162, 0.12); box-shadow: none; }
+}
+.ib-thumb { display: block; background: var(--bg-deep); border-bottom: 1px solid rgba(168, 180, 162, 0.1); max-height: 280px; overflow: hidden; text-align: center; }
+.ib-thumb img { display: block; max-width: 100%; max-height: 280px; width: auto; height: auto; margin: 0 auto; }
+.ib-body { padding: 11px 12px 12px; }
+.ib-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+.ib-meta-txt { flex: 1; min-width: 0; }
+.ib-meta-txt b { display: block; font-size: 12.5px; font-weight: 700; color: #E6EAE2; line-height: 1.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; unicode-bidi: plaintext; }
+.ib-meta-txt small { display: block; font-size: 11px; color: var(--text-3); line-height: 1.65; }
+.ib-remove {
+  flex: 0 0 auto;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  color: #DCA697;
+  background: rgba(138, 75, 64, 0.14);
+  border: 1px solid rgba(201, 132, 116, 0.34);
+  border-radius: 9px;
+  padding: 7px 12px;
+  touch-action: manipulation;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+.ib-remove:hover { background: rgba(138, 75, 64, 0.24); border-color: rgba(201, 132, 116, 0.52); }
+.ib-remove:active { transform: translateY(1px); }
+.inbox-item .note-box, .file-item .note-box { margin-top: 10px; background: rgba(12, 16, 13, 0.55); }
+
+/* ---------- files: any file type (models, audio, docs, archives…) with its own note ---------- */
+.files + .inbox, .inbox + .inbox { margin-top: 18px; }
+.file-item .ib-meta { flex-wrap: wrap; gap: 8px; row-gap: 7px; margin-bottom: 0; }
+.file-item .ib-meta-txt { flex: 1 1 110px; }
+.file-badge {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-title);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  direction: ltr;
+  overflow: hidden;
+  color: #E7D9BB;
+  background: rgba(180, 154, 105, 0.1);
+  border: 1px solid rgba(180, 154, 105, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.file-thumb {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 38px;
+  object-fit: cover;
+  display: block;
+  border-radius: 9px;
+  border: 1px solid rgba(168, 180, 162, 0.18);
+  background: var(--bg-deep);
+}
+.file-dl {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 31px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(143, 162, 126, 0.36);
+  background: linear-gradient(180deg, rgba(65, 77, 63, 0.82) 0%, rgba(48, 59, 50, 0.82) 100%);
+  color: #E4EAE0;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+.file-dl:hover { border-color: var(--olive-line); background: rgba(84, 100, 77, 0.85); }
+.file-dl:active { transform: translateY(1px); }
+.file-item .note-lbl::before { border-radius: 2px; }
+@media (max-width: 480px) {
+  .file-item .ib-body { padding: 10px 10px 11px; }
+  .file-item .ib-meta { gap: 6px; row-gap: 7px; }
+  .file-item .ib-meta-txt { flex: 1 1 88px; }
+  .file-dl { height: 30px; padding: 0 9px; font-size: 11px; }
+  .file-item .ib-remove { padding: 6px 9px; font-size: 11px; }
+}
+
+/* ---------- footer + toast ---------- */
+.foot { margin-top: 24px; padding-top: 14px; border-top: 1px solid rgba(168, 180, 162, 0.08); font-size: 11.5px; color: var(--text-3); line-height: 1.95; }
+.foot code {
+  direction: ltr;
+  unicode-bidi: embed;
+  white-space: nowrap;
+  font-family: 'Vazirmatn', ui-monospace, monospace;
+  font-size: 10.5px;
+  color: #B9C4B2;
+  background: rgba(48, 59, 50, 0.42);
+  border: 1px solid rgba(168, 180, 162, 0.1);
+  border-radius: 6px;
+  padding: 0 5px;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--sb) + 18px);
+  transform: translate(-50%, 12px);
+  z-index: 30;
+  max-width: 92vw;
+  padding: 10px 18px;
+  border-radius: 11px;
+  border: 1px solid rgba(180, 154, 105, 0.34);
+  background: linear-gradient(180deg, #263027 0%, #1C231E 100%);
+  color: #F0F2EB;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 18px 38px -18px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* subtle entrance for the hero only (no layout shift, no delayed cards) */
+@keyframes uRise { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .tag, h1, .lead, .how { animation: uRise 0.5s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+  h1 { animation-delay: 0.04s; }
+  .lead { animation-delay: 0.08s; }
+  .how { animation-delay: 0.12s; }
+}
+
+/* wider screens: 2-column briefing, roomier frame */
+@media (min-width: 720px) {
+  .wrap { padding-top: calc(var(--st) + 26px); }
+  .how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; padding: 16px; }
+  .prompt { max-height: 156px; }
+}
+
+/* landscape phones (short height): compact everything so the cards stay reachable */
+@media (orientation: landscape) and (max-height: 430px) {
+  .wrap { padding-top: calc(var(--st) + 10px); padding-bottom: calc(var(--sb) + 24px); }
+  .head-top { padding-bottom: 9px; margin-bottom: 12px; }
+  .u-crest { flex-basis: 32px; width: 32px; height: 32px; border-radius: 9px; }
+  .u-crest svg { width: 23px; height: 23px; }
+  .u-brand-txt b { font-size: 15px; }
+  .u-brand-txt small { font-size: 10px; }
+  .back { height: 32px; padding: 0 9px; font-size: 12px; border-radius: 9px; }
+  .tag { margin-bottom: 8px; padding: 1px 9px; font-size: 11px; }
+  h1 { margin-bottom: 2px; font-size: 24px; line-height: 1.5; }
+  .lead { margin-bottom: 10px; font-size: 12.5px; line-height: 1.85; }
+  .how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; margin-bottom: 14px; padding: 9px 11px; border-radius: 12px; font-size: 12px; line-height: 1.7; }
+  .how li { gap: 8px; }
+  .how li > b { flex-basis: 21px; width: 21px; height: 21px; border-radius: 7px; font-size: 10.5px; }
+  .sec-head { margin: 0 0 8px; }
+  .cards { gap: 14px; }
+  .card-head, .inbox-head { gap: 9px; padding: 11px 12px 7px; }
+  .card-num { flex-basis: 31px; width: 31px; height: 31px; border-radius: 9px; font-size: 11.5px; }
+  .card-head h2, .inbox-head h2 { font-size: 15.5px; }
+  .card-head .sub, .inbox-head .sub { font-size: 11.5px; line-height: 1.65; }
+  .specs { padding: 0 12px 10px; gap: 5px; }
+  .specs span { padding: 0 7px; font-size: 11px; }
+  .sect { padding: 0 12px 11px; }
+  .prompt { max-height: 110px; padding: 8px 10px; }
+  .tips { margin-top: 7px; }
+  .upload { padding: 10px 12px 11px; }
+  .inbox { margin-top: 16px; }
+  .inbox-upload { padding: 0 12px 11px; }
+  .inbox-list { padding: 0 12px 12px; gap: 12px; }
+  .inbox-empty { margin: 0 12px 12px; padding: 14px 12px; }
+  .ib-thumb, .ib-thumb img { max-height: 220px; }
+  .foot { margin-top: 18px; padding-top: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="u-head">
+    <div class="head-top">
+      <a class="u-brand" href="/" aria-label="سپرِ پارس — رفتن به بازی">
+        <span class="u-crest" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <path class="shield" d="M32 4.5 54 11.6v19.5c0 14-9.2 24.2-22 29.4C19.2 55.3 10 45.1 10 31.1V11.6z" fill="rgba(17,21,18,.5)" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M32 10.5 48.6 15.8v15.2c0 11.2-7 19.4-16.6 23.6C22.4 50.4 15.4 42.2 15.4 31V15.8z" fill="none" stroke="currentColor" stroke-width="1" opacity=".38"/>
+            <path d="M32 19l2.6 9.4v4.8l13.6 8.2v3.6l-13.6-4.4-1 7.8 5.4 3.4v2.6L32 52.2l-7 2.2v-2.6l5.4-3.4-1-7.8-13.6 4.4v-3.6l13.6-8.2v-4.8z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="u-brand-txt"><b>سپرِ پارس</b><small>سامانهٔ فرماندهی و عملیات</small></span>
+      </a>
+      <a class="back" href="/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>
+        رفتن به بازی
+      </a>
+    </div>
+
+    <div class="hero">
+      <span class="tag">فاز ۱ و ۲ — منو و زرادخانه</span>
+      <h1>آپلود عکس‌ها، فایل‌ها و توضیح شما</h1>
+      <p class="lead">هر عکسی را آپلود کن و <b>زیر همان عکس</b> بنویس با آن چه کار کنم؛ توضیح‌ها خودکار ذخیره می‌شوند تا من ببینم و اعمال کنم. سه جایگاه آمادهٔ بازی (پایین) هر کدام کادر توضیح خودشان را دارند، هر عکس دیگری را می‌توانی در <b>صندوق عکس‌ها</b> و هر فایل دیگری (مدل، صدا، سند، کد، فونت، فشرده…) را در بخش <b>فایل‌ها</b> بفرستی.</p>
+      <ol class="how">
+        <li><b>۱</b><span>پرامت هر تصویر را کپی کن و در ابزار هوش مصنوعی‌ات بساز — یا هر عکس دیگری (نمونه، اسکرین‌شات، نقشه…) که می‌خواهی آماده کن.</span></li>
+        <li><b>۲</b><span>فایل را در جایگاه همان تصویر، در «صندوق عکس‌ها» برای هر عکس دیگر، یا در بخش «فایل‌ها» برای هر نوع فایل دیگر (مدل، صدا، سند، کد، فونت، فشرده…) آپلود کن. اگر بعداً نسخهٔ بهتری ساختی، دوباره آپلود کن تا جایگزین شود.</span></li>
+        <li><b>۳</b><span><b>زیر عکس آپلودشده</b> در کادر «توضیح شما» بنویس با آن چه کار کنم؛ مثلاً «تیره‌ترش کن»، «فقط جنگنده‌اش را جدا کن» یا «این رنگ را در منو بگذار». نوشته‌ات خودکار ذخیره می‌شود.</span></li>
+        <li><b>۴</b><span>برای تصاویر جایگاه‌ها، به بازی برگرد و صفحه را رفرش کن؛ تصویر جدید جای قبلی می‌نشیند.</span></li>
+      </ol>
+    </div>
+  </header>
+
+  <div class="sec-head" aria-hidden="true">
+    <span class="sec-k">۰۱ — جایگاه‌های تصویر بازی</span>
+    <span class="sec-line"></span>
+  </div>
+
+  <section class="cards" id="cards" aria-live="polite"></section>
+
+  <section class="inbox files" id="filesSection" aria-labelledby="filesTitle">
+    <div class="inbox-head">
+      <span class="card-num">۰۴</span>
+      <div>
+        <h2 id="filesTitle">فایل‌ها</h2>
+        <span class="sub">هر فایل دیگری غیر از عکس‌های جایگاه‌ها را این‌جا بفرست؛ مدل سه‌بعدی، صدا، ویدیو، سند، کد، فونت، فایل فشرده و هر نوع فایل دیگر. زیر هر فایل کادر توضیح مخصوص خودش را دارد.</span>
+      </div>
+    </div>
+    <div class="inbox-upload">
+      <label class="pick" data-files-pick><span data-files-pick-label>افزودن فایل</span>
+        <input type="file" id="filesInput" multiple></label>
+      <span class="inbox-hint" id="filesHint">هر نوع فایل · حداکثر ۵۰ مگابایت برای هر فایل · تا ۶۰ فایل</span>
+      <div class="progress" id="filesProgress"><i></i></div>
+      <div class="msg" id="filesMsg"></div>
+    </div>
+    <div class="inbox-list file-list" id="filesList" aria-live="polite"></div>
+    <p class="inbox-empty" id="filesEmpty">هنوز فایلی فرستاده نشده.</p>
+  </section>
+
+  <section class="inbox" id="inboxSection" aria-labelledby="inboxTitle">
+    <div class="inbox-head">
+      <span class="card-num">۰۵</span>
+      <div>
+        <h2 id="inboxTitle">صندوق عکس‌ها</h2>
+        <span class="sub">هر عکس دیگری که با جایگاه‌های بالا جور نیست را این‌جا بفرست؛ زیر هر عکس کادر توضیح مخصوص خودش را دارد تا دقیقاً بنویسی با آن چه کار کنم.</span>
+      </div>
+    </div>
+    <div class="inbox-upload">
+      <label class="pick" data-inbox-pick><span data-inbox-pick-label>افزودن عکس به صندوق</span>
+        <input type="file" accept="image/png,image/jpeg,image/webp" id="inboxFile"></label>
+      <span class="inbox-hint" id="inboxHint">PNG / JPG / WebP · حداکثر ۳۰ مگابایت برای هر عکس · تا ۶۰ عکس</span>
+      <div class="progress" id="inboxProgress"><i></i></div>
+      <div class="msg" id="inboxMsg"></div>
+    </div>
+    <div class="inbox-list" id="inboxList" aria-live="polite"></div>
+    <p class="inbox-empty" id="inboxEmpty">هنوز عکسی در صندوق نیست.</p>
+  </section>
+
+  <p class="foot">فایل‌ها در پوشهٔ <code>assets</code> پروژه ذخیره می‌شوند؛ عکس‌های صندوق در <code>assets/inbox</code>، فایل‌های بخش فایل‌ها در <code>assets/files</code> و توضیح‌ها در <code>assets/notes.json</code>، <code>assets/inbox/index.json</code> و <code>assets/files/index.json</code> · حداکثر ۳۰ مگابایت برای هر تصویر و ۵۰ مگابایت برای هر فایل · عکس‌های بزرگ‌تر قبل از آپلود کمی فشرده می‌شوند تا روی گوشی روان باز شوند.</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var SLOTS = [
+    {
+      key: 'menu-bg',
+      num: '۰۱',
+      title: 'پس‌زمینهٔ منوی اصلی',
+      sub: 'تصویر تمام‌صفحهٔ افقی که پشت منوی بازی می‌نشیند.',
+      specs: ['افقی ۱۶:۹', '۱۹۲۰×۱۰۸۰ یا بالاتر', 'JPG / PNG / WebP', 'پس‌زمینهٔ پررنگ نباشد'],
+      prompt:
+'Photorealistic cinematic wide establishing shot of a desert military airbase at blue hour, just after sunset. Low horizon; on the left and center: a runway with small amber and green edge lights, low hangars with a few lit windows, a control tower and a radar tower silhouetted in the middle distance, faint floodlight beams and ground haze over dark tarmac. The right third of the frame is calmer and darker: deep slate-blue sky above a low dark mountain ridge, clean negative space. Left foreground: dark empty concrete tarmac with subtle light reflections, no aircraft. Deep slate-blue sky fading to a narrow muted amber band at the horizon, a few thin clouds, no sun disc. Muted color palette: charcoal, slate blue, dark olive, restrained warm amber accents. Serious, grounded, realistic, understated military photography mood, 35mm anamorphic lens, natural film grain, high dynamic range, no people, no vehicles in foreground, no explosions, no sci-fi elements, no text, no logos, no watermarks.',
+      negative: 'cartoon, illustration, anime, 3D render, low-poly, neon, cyberpunk, sci-fi, fantasy, glowing planets, explosions, lens flare, oversaturated, blurry, text, letters, watermark, logo, frame',
+      tips: [
+        'نسبت تصویر را ۱۶:۹ (افقی) بگذار؛ خروجی ۱۹۲۰×۱۰۸۰ یا بزرگ‌تر.',
+        'سمت راست تصویر باید خلوت و تیره بماند چون دکمه‌ها و عنوان روی آن می‌نشینند.',
+        'در پیش‌زمینهٔ سمت چپ عمداً جنگنده نگذار؛ جنگنده را از تصویر دوم می‌گیریم و در همان‌جا می‌نشانیم.',
+        'اگر خروجی‌ات فقط ۱:۱ یا ۴:۵ است، تصویر افقی بساز؛ برش عمودی بخش‌هایی از صحنه را حذف می‌کند.'
+      ],
+      specNote: 'اگر ابزارت پرامت منفی (Negative prompt) جدا دارد، این را در آن بگذار:'
+    },
+    {
+      key: 'hero-jet',
+      num: '۰۲',
+      title: 'جنگندهٔ اصلی منو',
+      sub: 'جنگنده‌ای که در پیش‌زمینهٔ سمت چپ منو نمایش داده می‌شود.',
+      specs: ['PNG شفاف یا پس‌زمینهٔ مشکی', 'افقی ۱۶:۹ یا ۳:۲', 'کل هواپیما داخل کادر', 'نورپردازی کناری (ریم‌لایت)'],
+      prompt:
+'Photorealistic studio-style photograph of a modern Iranian lightweight fighter jet, HESA Saeqeh / Kowsar inspired: single-seat, twin-engine, twin vertical tails, compact fuselage, swept wings, pointed nose, bubble canopy, landing gear down. Three-quarter front view, nose pointing to the right of the frame. Matte low-visibility grey tactical paint with subtle panel lines, light weathering and low-visibility Iranian roundel on the tail and wing. Dramatic dark low-key lighting: soft warm amber rim light from the right, cool slate-blue rim light from the left, dark cockpit glass with faint reflections. Isolated on a pure solid black background (#000000), no ground, no shadow, no runway, no sky, no smoke, no people. The whole aircraft fits inside the frame with a small margin on all sides. Serious, grounded, realistic military photography, sharp focus, high detail, not science-fiction, not cartoon. No text, no logos, no watermarks.',
+      negative: 'cartoon, illustration, anime, low-poly, toy, plastic, neon, cyberpunk, sci-fi, fantasy, glowing, oversaturated, blurry, distorted aircraft, extra wings, deformed, cropped aircraft, ground, runway, sky, clouds, smoke, text, letters, watermark, logo, frame, border',
+      tips: [
+        'بهترین حالت: خروجی PNG با پس‌زمینهٔ شفاف. در این صورت عبارت «Isolated on a pure solid black background (#000000)» را با «transparent background, PNG cutout» عوض کن.',
+        'اگر ابزارت خروجی شفاف نمی‌دهد، همان پس‌زمینهٔ کاملاً مشکی را بگیر؛ منو مشکی را خودش حذف می‌کند.',
+        'کل هواپیما با کمی حاشیه در کادر باشد؛ دم، بال‌ها و ارابهٔ فرود بریده نشوند.',
+        'جنگنده رو به سمت راست کادر باشد تا در سمت چپ منو، رو به محتوای منو بنشیند.',
+        'اگر موشکی بالای جنگنده در نیمهٔ بالایی تصویر و روی پس‌زمینهٔ مشکی باشد (مثل تصویر فعلی)، منو آن را جدا می‌کند و هنگام ورود به بازی با شعله و دود به سمت راست صفحه شلیک می‌شود. بعد از آپلود تصویر جدید، این جداسازی باید دوباره اجرا شود (اسکریپت tools/split-hero.py).'
+      ],
+      specNote: 'اگر ابزارت پرامت منفی (Negative prompt) جدا دارد، این را در آن بگذار:'
+    },
+    {
+      key: 'shop-bg',
+      num: '۰۳',
+      title: 'پس‌زمینهٔ زرادخانه (ردیف سلاح‌ها)',
+      sub: 'پس‌زمینهٔ افقی و واقع‌نما برای صفحهٔ نمایش سه‌بعدی سلاح‌ها؛ پشت مدل‌های چرخان و برگهٔ مشخصات می‌نشیند.',
+      specs: ['افقی ۱۶:۹', '۱۹۲۰×۱۰۸۰ یا بالاتر', 'JPG / PNG / WebP', 'عمق میدان کم؛ مرکز شلوغ نباشد'],
+      prompt:
+'Photorealistic wide interior shot of a modern Middle Eastern military hardened aircraft shelter (hangar) at dusk, eye-level viewpoint from inside the bay. Smooth dark polished concrete floor across the lower third with faint reflections; ribbed steel roof trusses overhead; a row of soft warm tungsten work lamps along the side walls; cool blue twilight spilling through the open hangar door far in the background with a faint ground haze. The center and left of the frame are open, uncluttered and slightly dark, with soft shallow depth of field so the far background is gently out of focus — this space is a clean stage for an aircraft or missile model shown in front of it. A few empty maintenance stands, cable reels and a tool cart pushed to the far right edge, out of focus. Muted palette: charcoal, slate blue, olive drab, restrained warm amber accents. Serious, grounded, realistic military photography mood, 35mm lens, natural film grain, high dynamic range, no people, no aircraft, no vehicles in the center, no explosions, no sci-fi elements, no text, no logos, no watermarks.',
+      negative: 'cartoon, illustration, anime, 3D render, low-poly, neon, cyberpunk, sci-fi, fantasy, explosions, lens flare, oversaturated, blurry foreground, cluttered center, aircraft in the center, people, text, letters, watermark, logo, frame',
+      tips: [
+        'نسبت تصویر را ۱۶:۹ (افقی) بگذار؛ خروجی ۱۹۲۰×۱۰۸۰ یا بزرگ‌تر.',
+        'مرکز و سمت چپ تصویر را خلوت و کمی تیره نگه دار؛ مدل سه‌بعدی و دکمه‌ها روی همان بخش می‌نشینند.',
+        'داخل سالن آشیانه یا آشیانهٔ بتنی، نورهای گرم کار و هوای کمی مه‌آلود بهترین حس را می‌سازند.',
+        'از گذاشتن جنگنده، موشک یا نوشته و لوگو در تصویر خودداری کن؛ خودِ بازی مدل‌ها را نشان می‌دهد.'
+      ],
+      specNote: 'اگر ابزارت پرامت منفی (Negative prompt) جدا دارد، این را در آن بگذار:'
+    }
+  ];
+
+  var state = { assets: {}, notes: {}, inbox: [], files: [] };
+  var cardsEl = document.getElementById('cards');
+  var toastEl = document.getElementById('toast');
+  var inboxListEl = document.getElementById('inboxList');
+  var inboxEmptyEl = document.getElementById('inboxEmpty');
+  var inboxMsgEl = document.getElementById('inboxMsg');
+  var inboxFileEl = document.getElementById('inboxFile');
+  var inboxPickEl = document.querySelector('[data-inbox-pick]');
+  var inboxLblEl = document.querySelector('[data-inbox-pick-label]');
+  var inboxProgEl = document.getElementById('inboxProgress');
+  var inboxBarEl = inboxProgEl.querySelector('i');
+  var inboxHintEl = document.getElementById('inboxHint');
+  var filesListEl = document.getElementById('filesList');
+  var filesEmptyEl = document.getElementById('filesEmpty');
+  var filesMsgEl = document.getElementById('filesMsg');
+  var filesInputEl = document.getElementById('filesInput');
+  var filesPickEl = document.querySelector('[data-files-pick]');
+  var filesLblEl = document.querySelector('[data-files-pick-label]');
+  var filesProgEl = document.getElementById('filesProgress');
+  var filesBarEl = filesProgEl.querySelector('i');
+  var filesHintEl = document.getElementById('filesHint');
+  var toastTimer = null;
+
+  var FA = '۰۱۲۳۴۵۶۷۸۹';
+  function fa(n) { return String(n).replace(/\d/g, function (d) { return FA[+d]; }); }
+  function faSize(bytes) {
+    if (!bytes) return '—';
+    if (bytes >= 1048576) return fa((bytes / 1048576).toFixed(1)) + ' مگابایت';
+    return fa(Math.max(1, Math.round(bytes / 1024))) + ' کیلوبایت';
+  }
+  function formatDate(ms) {
+    var d = new Date(ms || Date.now());
+    return fa(d.toLocaleDateString('fa-IR')) + ' — ' + fa(d.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }));
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2600);
+  }
+
+  /* ---- note editor: shown under an uploaded image; saves itself as you type ---- */
+  // `opts.save(text)` must return a Promise resolving to the saved (trimmed) text.
+  function createNoteController(scope, opts) {
+    var ta = scope.querySelector('[data-note]');
+    var st = scope.querySelector('[data-note-state]');
+    var btn = scope.querySelector('[data-note-save]');
+    var timer = 0, saving = false, dirty = false, queued = false, manualQueued = false;
+    var savedNote = '';
+
+    function setState(text, cls) { st.textContent = text; st.className = 'note-state' + (cls ? ' ' + cls : ''); }
+    function idleState(hasSaved) {
+      if (hasSaved) setState('ذخیره شد ✓', 'ok');
+      else setState(opts.emptyState || 'هنوز توضیحی ننوشته‌ای', '');
+    }
+    function requestSave(manual) {
+      clearTimeout(timer); timer = 0;
+      if (saving) { queued = true; if (manual) manualQueued = true; return; }
+      var text = ta.value.trim();
+      if (!dirty && savedNote === text) {
+        idleState(!!text);
+        if (text !== ta.value && document.activeElement !== ta) ta.value = text;
+        if (manual) toast(text ? 'توضیح ذخیره شد' : 'توضیحی نوشته نشده');
+        return;
+      }
+      saving = true; dirty = false; scope.dataset.dirty = '0';
+      setState('در حال ذخیره…', '');
+      Promise.resolve().then(function () { return opts.save(text); }).then(function (res) {
+        saving = false;
+        var saved = typeof res === 'string' ? res : text;
+        var current = ta.value.trim();
+        if (current === text || current === saved) {
+          savedNote = saved; scope.dataset.savedNote = saved;
+          if (ta.value !== saved && document.activeElement !== ta) ta.value = saved;
+          idleState(!!saved);
+          if (manual) toast(saved ? 'توضیح ذخیره شد' : 'توضیح پاک شد');
+        } else {
+          // newer text was typed while the request was in flight: keep it dirty for the next save
+          dirty = true; scope.dataset.dirty = '1';
+          setState('در حال نوشتن…', '');
+          if (manual) toast('در حال ذخیره…');
+        }
+        if (queued) { queued = false; var m = manualQueued; manualQueued = false; requestSave(m); }
+        else if (dirty && !timer) timer = setTimeout(function () { requestSave(false); }, 120);
+      }).catch(function () {
+        var mq = manualQueued;
+        saving = false; dirty = true; scope.dataset.dirty = '1';
+        queued = false; manualQueued = false; timer = 0;
+        setState('ذخیره نشد؛ دوباره تلاش کن', 'err');
+        if (manual || mq) toast('ذخیره نشد؛ دوباره تلاش کن');
+      });
+    }
+    ta.addEventListener('input', function () {
+      dirty = true; scope.dataset.dirty = '1';
+      setState('در حال نوشتن…', '');
+      clearTimeout(timer);
+      timer = setTimeout(function () { requestSave(false); }, 900);
+    });
+    ta.addEventListener('blur', function () {
+      if (dirty || ta.value.trim() !== savedNote) { clearTimeout(timer); timer = 0; requestSave(false); }
+    });
+    ta.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); requestSave(true); }
+    });
+    btn.addEventListener('click', function () { requestSave(true); });
+
+    return {
+      input: ta,
+      // sync the editor from the server without clobbering text the user is typing / saving
+      set: function (value) {
+        var saved = String(value || '');
+        if (saving || dirty) return;
+        savedNote = saved; scope.dataset.savedNote = saved;
+        if (ta.value !== saved) ta.value = saved;
+        idleState(!!saved);
+      },
+      reset: function () {
+        clearTimeout(timer); timer = 0; saving = false; dirty = false; queued = false; manualQueued = false;
+        savedNote = ''; scope.dataset.savedNote = ''; scope.dataset.dirty = '0';
+        ta.value = '';
+        setState('', '');
+      }
+    };
+  }
+
+  function saveSlotNote(slotKey, text) {
+    return fetch('/api/assets/note', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ slot: slotKey, note: text })
+    }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (j) {
+        if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || 'خطا در ذخیره');
+        return j;
+      });
+    }).then(function (j) {
+      state.notes = j.notes || state.notes;
+      return (j.note && j.note.note) || '';
+    });
+  }
+
+  function saveInboxNote(id, text) {
+    return fetch('/api/inbox/note', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: id, note: text })
+    }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (j) {
+        if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || 'خطا در ذخیره');
+        return j;
+      });
+    }).then(function (j) {
+      if (j.item) {
+        for (var i = 0; i < state.inbox.length; i++) {
+          if (state.inbox[i].id === j.item.id) { state.inbox[i] = j.item; break; }
+        }
+      }
+      return (j.item && j.item.note) || '';
+    });
+  }
+
+  function saveFileNote(id, text) {
+    return fetch('/api/files/note', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: id, note: text })
+    }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (j) {
+        if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || 'خطا در ذخیره');
+        return j;
+      });
+    }).then(function (j) {
+      if (j.item) {
+        for (var i = 0; i < state.files.length; i++) {
+          if (state.files[i].id === j.item.id) { state.files[i] = j.item; break; }
+        }
+      }
+      return (j.item && j.item.note) || '';
+    });
+  }
+
+  function buildCard(slot) {
+    var card = document.createElement('article');
+    card.className = 'card empty';
+    card.dataset.slot = slot.key;
+    card.innerHTML =
+      '<div class="card-head">' +
+        '<span class="card-num">' + slot.num + '</span>' +
+        '<div><h2>' + slot.title + '</h2><span class="sub">' + slot.sub + '</span></div>' +
+      '</div>' +
+      '<div class="specs">' + slot.specs.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div>' +
+      '<div class="sect">' +
+        '<div class="sect-top"><span class="sect-lbl">پرامت ساخت تصویر (انگلیسی)</span>' +
+        '<button type="button" class="copy-btn" data-copy>کپی پرامت</button></div>' +
+        '<pre class="prompt" tabindex="0">' + esc(slot.prompt) + '</pre>' +
+        '<p class="negative">' + slot.specNote + ' <code>' + esc(slot.negative) + '</code></p>' +
+        '<ul class="tips">' + slot.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+      '</div>' +
+      '<div class="upload">' +
+        '<div class="file-state">' +
+          '<div class="thumb"><img alt="پیش‌نمایش تصویر آپلودشده"></div>' +
+          '<div class="state-txt"><b data-state-title>هنوز تصویری آپلود نشده</b><small data-state-sub>فایل ساخته‌شده را از پایین انتخاب کن</small></div>' +
+          '<span class="state-mark" data-mark>خالی</span>' +
+        '</div>' +
+        '<div class="upload-actions">' +
+          '<label class="pick" data-pick><span data-pick-label>انتخاب تصویر و آپلود</span>' +
+            '<input type="file" accept="image/png,image/jpeg,image/webp" data-file></label>' +
+          '<button type="button" class="remove-btn" data-remove>حذف تصویر</button>' +
+        '</div>' +
+        '<div class="progress" data-progress><i></i></div>' +
+        '<div class="msg" data-msg></div>' +
+        '<div class="note-box" data-note-box>' +
+          '<div class="note-top"><span class="note-lbl">توضیح شما برای این تصویر</span><span class="note-state" data-note-state></span></div>' +
+          '<textarea class="note-input" data-note maxlength="4000" rows="3" placeholder="اینجا بنویس این عکس را چه کار کنم؛ مثلاً: «تیره‌ترش کن»، «فقط جنگنده‌اش را جدا کن»، «این رنگ را در منو بگذار»..." aria-label="توضیح شما برای این تصویر"></textarea>' +
+          '<div class="note-bottom"><span class="note-hint">هر دستوری دربارهٔ این عکس داری همین‌جا بنویس؛ خودکار ذخیره می‌شود.</span>' +
+          '<button type="button" class="note-save" data-note-save>ذخیرهٔ توضیح</button></div>' +
+        '</div>' +
+      '</div>';
+    cardsEl.appendChild(card);
+
+    card._noteCtrl = createNoteController(card, {
+      emptyState: 'هنوز توضیحی ننوشته‌ای',
+      save: function (text) { return saveSlotNote(slot.key, text); }
+    });
+    card.querySelector('[data-copy]').addEventListener('click', function () {
+      copyText(slot.prompt, this);
+    });
+    card.querySelector('[data-file]').addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      this.value = '';
+      if (f) uploadFile(card, slot, f);
+    });
+    card.querySelector('[data-remove]').addEventListener('click', function () {
+      removeAsset(card, slot);
+    });
+    return card;
+  }
+
+  function copyText(text, btn) {
+    function done() {
+      var old = btn.textContent;
+      btn.textContent = 'کپی شد ✓';
+      btn.classList.add('done');
+      toast('پرامت کپی شد');
+      setTimeout(function () { btn.textContent = old === 'کپی شد ✓' ? old : 'کپی پرامت'; btn.classList.remove('done'); }, 1700);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    if (ok) done(); else toast('کپی خودکار ممکن نشد؛ متن را نگه دار و دستی کپی کن');
+  }
+
+  function setMsg(card, text, kind) {
+    var el = card.querySelector('[data-msg]');
+    el.textContent = text || '';
+    el.className = 'msg' + (text ? ' show ' + (kind || 'info') : '');
+  }
+
+  function renderCard(card, slot, asset) {
+    var img = card.querySelector('.thumb img');
+    var title = card.querySelector('[data-state-title]');
+    var sub = card.querySelector('[data-state-sub]');
+    var mark = card.querySelector('[data-mark]');
+    var pickLbl = card.querySelector('[data-pick-label]');
+    if (asset) {
+      card.classList.add('filled');
+      card.classList.remove('empty');
+      img.src = asset.url;
+      title.textContent = 'تصویر آپلود شده و فعال است';
+      sub.textContent = faSize(asset.size) + ' · ' + asset.file + ' · ' + formatDate(asset.mtime);
+      mark.textContent = 'فعال';
+      pickLbl.textContent = 'تعویض تصویر';
+    } else {
+      card.classList.remove('filled');
+      card.classList.add('empty');
+      img.removeAttribute('src');
+      title.textContent = 'هنوز تصویری آپلود نشده';
+      sub.textContent = 'فایل ساخته‌شده را از پایین انتخاب کن';
+      mark.textContent = 'خالی';
+      pickLbl.textContent = 'انتخاب تصویر و آپلود';
+    }
+    // keep the note editor under the image in sync (empty slot → hidden & reset)
+    if (card._noteCtrl) {
+      if (asset) card._noteCtrl.set(state.notes[slot.key] ? state.notes[slot.key].note : '');
+      else card._noteCtrl.reset();
+    }
+  }
+
+  function applyAssets(assets, nextNotes) {
+    state.assets = assets || state.assets || {};
+    if (nextNotes) state.notes = nextNotes;
+    SLOTS.forEach(function (slot) {
+      var card = cardsEl.querySelector('.card[data-slot="' + slot.key + '"]');
+      if (card) renderCard(card, slot, state.assets[slot.key] || null);
+    });
+  }
+
+  function refresh() {
+    var p1 = fetch('/api/assets', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.ok) applyAssets(j.assets, j.notes || {}); });
+    var p2 = fetch('/api/inbox', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.ok) { state.inbox = j.items || []; renderInbox(); } });
+    var p3 = fetch('/api/files', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.ok) { state.files = j.items || []; renderFiles(); } });
+    return Promise.all([p1, p2, p3]).catch(function () { toast('ارتباط با سرور برقرار نشد'); });
+  }
+
+  /* ---- client-side resize so 4K AI outputs stay light on the phone ---- */
+  function prepareFile(file, slotKey) {
+    var isWide = slotKey === 'menu-bg' || slotKey === 'shop-bg';
+    var isInbox = slotKey === 'inbox';
+    var maxW = (isWide || isInbox) ? 2560 : 2000;
+    var compressAbove = isWide ? 1800000 : (isInbox ? 6000000 : 5000000);
+    return new Promise(function (resolve) {
+      var fallback = { blob: file, name: file.name };
+      if (!window.createImageBitmap || !HTMLCanvasElement.prototype.toBlob) return resolve(fallback);
+      createImageBitmap(file).then(function (bmp) {
+        var need = bmp.width > maxW || file.size > compressAbove;
+        if (!need) { if (bmp.close) bmp.close(); return resolve(fallback); }
+        var scale = Math.min(1, maxW / bmp.width);
+        var w = Math.max(1, Math.round(bmp.width * scale));
+        var h = Math.max(1, Math.round(bmp.height * scale));
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var ctx = c.getContext('2d');
+        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+        var keepAlpha = (slotKey === 'hero-jet' || isInbox) && !/jpe?g/i.test(file.type);
+        if (!keepAlpha) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h); }
+        ctx.drawImage(bmp, 0, 0, w, h);
+        if (bmp.close) bmp.close();
+        var type = isInbox && /webp/i.test(file.type) ? 'image/webp' : (keepAlpha ? 'image/png' : 'image/jpeg');
+        c.toBlob(function (blob) {
+          if (!blob) return resolve(fallback);
+          if (!keepAlpha && blob.size >= file.size && file.type === 'image/jpeg') return resolve(fallback);
+          var outName = type === 'image/png' ? (slotKey === 'hero-jet' ? 'hero-jet.png' : 'image.png') : (type === 'image/webp' ? 'image.webp' : 'image.jpg');
+          resolve({ blob: blob, name: outName });
+        }, type, 0.9);
+      }).catch(function () { resolve(fallback); });
+    });
+  }
+
+  function uploadFile(card, slot, file) {
+    if (!/^image\/(png|jpeg|webp)$/i.test(file.type) && !/\.(png|jpe?g|webp)$/i.test(file.name)) {
+      setMsg(card, 'فقط تصویر PNG، JPG یا WebP بفرست.', 'err');
+      return;
+    }
+    if (file.size > 40 * 1024 * 1024) {
+      setMsg(card, 'حجم فایل خیلی زیاد است (بیشتر از ۴۰ مگابایت).', 'err');
+      return;
+    }
+    var pick = card.querySelector('[data-pick]');
+    var lbl = card.querySelector('[data-pick-label]');
+    var prog = card.querySelector('[data-progress]');
+    var bar = prog.querySelector('i');
+    pick.classList.add('busy');
+    lbl.textContent = 'در حال آماده‌سازی…';
+    prog.classList.add('on'); bar.style.width = '4%';
+    setMsg(card, 'در حال آماده‌سازی تصویر…', 'info');
+
+    prepareFile(file, slot.key).then(function (prep) {
+      lbl.textContent = 'در حال آپلود…';
+      setMsg(card, 'در حال آپلود تصویر…', 'info');
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', '/api/assets/upload?slot=' + encodeURIComponent(slot.key), true);
+      xhr.setRequestHeader('Content-Type', (prep.blob && prep.blob.type) || 'application/octet-stream');
+      xhr.upload.onprogress = function (e) {
+        if (e.lengthComputable) bar.style.width = Math.max(6, Math.round((e.loaded / e.total) * 96)) + '%';
+      };
+      xhr.onload = function () {
+        var j = null;
+        try { j = JSON.parse(xhr.responseText); } catch (e) {}
+        pick.classList.remove('busy');
+        prog.classList.remove('on');
+        if (xhr.status === 200 && j && j.ok) {
+          bar.style.width = '100%';
+          applyAssets(j.assets || {}, j.notes || state.notes);
+          setMsg(card, 'آپلود شد. حالا زیر همین عکس در کادر توضیح بنویس با آن چه کار کنم؛ برای دیدن در بازی صفحه را رفرش کن.', 'ok');
+          toast('تصویر با موفقیت آپلود شد');
+        } else {
+          lbl.textContent = 'انتخاب تصویر و آپلود';
+          setMsg(card, (j && j.error) || 'آپلود ناموفق بود؛ دوباره امتحان کن.', 'err');
+        }
+      };
+      xhr.onerror = function () {
+        pick.classList.remove('busy');
+        prog.classList.remove('on');
+        lbl.textContent = 'انتخاب تصویر و آپلود';
+        setMsg(card, 'ارتباط با سرور قطع شد؛ دوباره امتحان کن.', 'err');
+      };
+      xhr.send(prep.blob);
+    });
+  }
+
+  function removeAsset(card, slot) {
+    if (!confirm('تصویر «' + slot.title + '» حذف شود؟')) return;
+    fetch('/api/assets/remove', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ slot: slot.key })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok) {
+        applyAssets(j.assets, j.notes || {});
+        setMsg(card, 'تصویر و توضیحش حذف شد.', 'info');
+        toast('تصویر حذف شد');
+      } else {
+        setMsg(card, 'حذف ناموفق بود.', 'err');
+      }
+    }).catch(function () { setMsg(card, 'ارتباط با سرور برقرار نشد.', 'err'); });
+  }
+
+  /* ---- inbox: any extra image, each with its own instruction underneath ---- */
+  function setInboxMsg(text, kind) {
+    inboxMsgEl.textContent = text || '';
+    inboxMsgEl.className = 'msg' + (text ? ' show ' + (kind || 'info') : '');
+  }
+
+  function buildInboxItem(item) {
+    var el = document.createElement('article');
+    el.className = 'inbox-item';
+    el.dataset.id = item.id;
+    el.innerHTML =
+      '<a class="ib-thumb" target="_blank" rel="noopener" data-thumb><img alt="عکس آپلودشده" decoding="async"></a>' +
+      '<div class="ib-body">' +
+        '<div class="ib-meta">' +
+          '<div class="ib-meta-txt"><b data-ib-name></b><small data-ib-sub></small></div>' +
+          '<button type="button" class="ib-remove" data-ib-remove>حذف عکس</button>' +
+        '</div>' +
+        '<div class="note-box">' +
+          '<div class="note-top"><span class="note-lbl">توضیح شما برای این عکس</span><span class="note-state" data-note-state></span></div>' +
+          '<textarea class="note-input" data-note maxlength="4000" rows="3" placeholder="با این عکس چه کار کنم؟ مثلاً: «این رنگ را در منو بگذار»، «این بخش را شبیه این عکس کن»، «این ایراد را درست کن»..." aria-label="توضیح شما برای این عکس"></textarea>' +
+          '<div class="note-bottom"><span class="note-hint">هر دستوری دربارهٔ این عکس داری همین‌جا بنویس؛ خودکار ذخیره می‌شود.</span>' +
+          '<button type="button" class="note-save" data-note-save>ذخیرهٔ توضیح</button></div>' +
+        '</div>' +
+      '</div>';
+    var img = el.querySelector('[data-thumb] img');
+    img.src = item.url;
+    img.alt = 'عکس آپلودشده ' + (item.originalName || '');
+    el.querySelector('[data-thumb]').href = item.url;
+    el.querySelector('[data-ib-name]').textContent = item.originalName || item.file;
+    el.querySelector('[data-ib-sub]').textContent = faSize(item.size) + ' · ' + formatDate(item.mtime);
+    el._noteCtrl = createNoteController(el, {
+      emptyState: 'هنوز توضیحی ننوشته‌ای',
+      save: function (text) { return saveInboxNote(item.id, text); }
+    });
+    el._noteCtrl.set(item.note || '');
+    el.querySelector('[data-ib-remove]').addEventListener('click', function () {
+      removeInboxItem(item.id, item.originalName || item.file);
+    });
+    return el;
+  }
+
+  function renderInbox(freshId) {
+    inboxListEl.innerHTML = '';
+    var items = state.inbox || [];
+    inboxEmptyEl.hidden = items.length > 0;
+    inboxHintEl.textContent = items.length
+      ? ('در صندوق: ' + fa(items.length) + ' از ۶۰ عکس · PNG / JPG / WebP · حداکثر ۳۰ مگابایت')
+      : 'PNG / JPG / WebP · حداکثر ۳۰ مگابایت برای هر عکس · تا ۶۰ عکس';
+    items.forEach(function (item) {
+      var el = buildInboxItem(item);
+      if (freshId && item.id === freshId) el.classList.add('fresh');
+      inboxListEl.appendChild(el);
+    });
+    if (freshId) {
+      var fresh = inboxListEl.querySelector('.inbox-item[data-id="' + freshId + '"]');
+      if (fresh && fresh.scrollIntoView) {
+        try { fresh.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) { fresh.scrollIntoView(); }
+      }
+    }
+  }
+
+  function uploadInboxFile(file) {
+    if (!/^image\/(png|jpeg|webp)$/i.test(file.type) && !/\.(png|jpe?g|webp)$/i.test(file.name)) {
+      setInboxMsg('فقط تصویر PNG، JPG یا WebP بفرست.', 'err');
+      return;
+    }
+    if (file.size > 40 * 1024 * 1024) {
+      setInboxMsg('حجم فایل خیلی زیاد است (بیشتر از ۴۰ مگابایت).', 'err');
+      return;
+    }
+    if (state.inbox.length >= 60) {
+      setInboxMsg('صندوق پر است؛ اول چند عکس قدیمی را حذف کن (حداکثر ۶۰ عکس).', 'err');
+      return;
+    }
+    inboxPickEl.classList.add('busy');
+    inboxLblEl.textContent = 'در حال آماده‌سازی…';
+    inboxProgEl.classList.add('on'); inboxBarEl.style.width = '4%';
+    setInboxMsg('در حال آماده‌سازی عکس…', 'info');
+    prepareFile(file, 'inbox').then(function (prep) {
+      inboxLblEl.textContent = 'در حال آپلود…';
+      setInboxMsg('در حال آپلود عکس…', 'info');
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', '/api/inbox/upload?name=' + encodeURIComponent(file.name || 'image'), true);
+      xhr.setRequestHeader('Content-Type', (prep.blob && prep.blob.type) || 'application/octet-stream');
+      xhr.upload.onprogress = function (e) {
+        if (e.lengthComputable) inboxBarEl.style.width = Math.max(6, Math.round((e.loaded / e.total) * 96)) + '%';
+      };
+      xhr.onload = function () {
+        var j = null;
+        try { j = JSON.parse(xhr.responseText); } catch (e) {}
+        inboxPickEl.classList.remove('busy');
+        inboxProgEl.classList.remove('on');
+        inboxLblEl.textContent = 'افزودن عکس به صندوق';
+        if (xhr.status === 200 && j && j.ok) {
+          inboxBarEl.style.width = '100%';
+          state.inbox = j.items || [];
+          renderInbox(j.item && j.item.id);
+          setInboxMsg('عکس اضافه شد. حالا زیر همان عکس بنویس با آن چه کار کنم.', 'ok');
+          toast('عکس به صندوق اضافه شد');
+        } else {
+          setInboxMsg((j && j.error) || 'آپلود ناموفق بود؛ دوباره امتحان کن.', 'err');
+        }
+      };
+      xhr.onerror = function () {
+        inboxPickEl.classList.remove('busy');
+        inboxProgEl.classList.remove('on');
+        inboxLblEl.textContent = 'افزودن عکس به صندوق';
+        setInboxMsg('ارتباط با سرور قطع شد؛ دوباره امتحان کن.', 'err');
+      };
+      xhr.send(prep.blob);
+    });
+  }
+
+  function removeInboxItem(id, name) {
+    if (!confirm('عکس «' + name + '» و توضیحش حذف شود؟')) return;
+    fetch('/api/inbox/remove', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: id })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok) {
+        state.inbox = j.items || [];
+        renderInbox();
+        setInboxMsg('عکس حذف شد.', 'info');
+        toast('عکس از صندوق حذف شد');
+      } else {
+        setInboxMsg((j && j.error) || 'حذف ناموفق بود.', 'err');
+      }
+    }).catch(function () { setInboxMsg('ارتباط با سرور برقرار نشد.', 'err'); });
+  }
+
+  inboxFileEl.addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    this.value = '';
+    if (f) uploadInboxFile(f);
+  });
+
+  /* ---- files: any file type, each with its own instruction underneath ---- */
+  function setFilesMsg(text, kind) {
+    filesMsgEl.textContent = text || '';
+    filesMsgEl.className = 'msg' + (text ? ' show ' + (kind || 'info') : '');
+  }
+
+  var IMG_FILE_EXTS = { png: 1, jpg: 1, jpeg: 1, webp: 1, gif: 1 };
+
+  function buildFileItem(item) {
+    var el = document.createElement('article');
+    el.className = 'file-item';
+    el.dataset.id = item.id;
+    var ext = String(item.ext || 'bin').toLowerCase();
+    var name = item.originalName || ('file.' + ext);
+    var badge = IMG_FILE_EXTS[ext]
+      ? '<img class="file-thumb" alt="پیش‌نمایش ' + esc(name) + '" decoding="async" src="' + esc(item.url) + '">'
+      : '<span class="file-badge" aria-hidden="true">' + esc(ext.slice(0, 4).toUpperCase()) + '</span>';
+    el.innerHTML =
+      '<div class="ib-body">' +
+        '<div class="ib-meta">' +
+          badge +
+          '<div class="ib-meta-txt"><b data-file-name></b><small data-file-sub></small></div>' +
+          '<a class="file-dl" data-file-dl target="_blank" rel="noopener">دریافت</a>' +
+          '<button type="button" class="ib-remove" data-file-remove>حذف فایل</button>' +
+        '</div>' +
+        '<div class="note-box">' +
+          '<div class="note-top"><span class="note-lbl">توضیح شما برای این فایل</span><span class="note-state" data-note-state></span></div>' +
+          '<textarea class="note-input" data-note maxlength="4000" rows="3" placeholder="با این فایل چه کار کنم؟ مثلاً: «این را در بازی استفاده کن»، «محتوایش را بخوان و اعمال کن»، «فقط برای مرجع است»..." aria-label="توضیح شما برای این فایل"></textarea>' +
+          '<div class="note-bottom"><span class="note-hint">هر دستوری دربارهٔ این فایل داری همین‌جا بنویس؛ خودکار ذخیره می‌شود.</span>' +
+          '<button type="button" class="note-save" data-note-save>ذخیرهٔ توضیح</button></div>' +
+        '</div>' +
+      '</div>';
+    el.querySelector('[data-file-name]').textContent = name;
+    el.querySelector('[data-file-sub]').textContent = ext.toUpperCase() + ' · ' + faSize(item.size) + ' · ' + formatDate(item.mtime);
+    var dl = el.querySelector('[data-file-dl]');
+    dl.href = item.url;
+    dl.setAttribute('download', name);
+    el._noteCtrl = createNoteController(el, {
+      emptyState: 'هنوز توضیحی ننوشته‌ای',
+      save: function (text) { return saveFileNote(item.id, text); }
+    });
+    el._noteCtrl.set(item.note || '');
+    el.querySelector('[data-file-remove]').addEventListener('click', function () {
+      removeFileItem(item.id, name);
+    });
+    return el;
+  }
+
+  function renderFiles(freshId) {
+    filesListEl.innerHTML = '';
+    var items = state.files || [];
+    filesEmptyEl.hidden = items.length > 0;
+    filesHintEl.textContent = items.length
+      ? ('در صندوق فایل‌ها: ' + fa(items.length) + ' از ۶۰ فایل · هر نوع فایل · حداکثر ۵۰ مگابایت برای هر فایل')
+      : 'هر نوع فایل · حداکثر ۵۰ مگابایت برای هر فایل · تا ۶۰ فایل';
+    items.forEach(function (item) {
+      var el = buildFileItem(item);
+      if (freshId && item.id === freshId) el.classList.add('fresh');
+      filesListEl.appendChild(el);
+    });
+    if (freshId) {
+      var fresh = filesListEl.querySelector('.file-item[data-id="' + freshId + '"]');
+      if (fresh && fresh.scrollIntoView) {
+        try { fresh.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) { fresh.scrollIntoView(); }
+      }
+    }
+  }
+
+  var MAX_FILE_CLIENT = 50 * 1024 * 1024;
+  var filesBusy = false;
+  function uploadFilesQueue(list) {
+    if (filesBusy) return;
+    var queue = Array.prototype.slice.call(list || []);
+    if (!queue.length) return;
+    filesBusy = true;
+    filesPickEl.classList.add('busy');
+    filesProgEl.classList.add('on'); filesBarEl.style.width = '4%';
+    var done = 0, failed = '';
+    function finish() {
+      filesBusy = false;
+      filesPickEl.classList.remove('busy');
+      filesProgEl.classList.remove('on');
+      filesLblEl.textContent = 'افزودن فایل';
+      if (failed) setFilesMsg(failed, done ? 'info' : 'err');
+      if (done) toast(fa(done) + ' فایل اضافه شد');
+    }
+    function next() {
+      if (!queue.length) return finish();
+      var file = queue.shift();
+      var label = file.name || 'file';
+      if (file.size > MAX_FILE_CLIENT) {
+        failed = 'حجم «' + label + '» بیشتر از ۵۰ مگابایت است؛ رد شد.';
+        return next();
+      }
+      if ((state.files || []).length >= 60) {
+        failed = 'صندوق فایل‌ها پر است؛ اول چند فایل قدیمی را حذف کن (حداکثر ۶۰ فایل).';
+        queue.length = 0;
+        return finish();
+      }
+      var idx = done + 1, total = done + queue.length + 1;
+      filesLblEl.textContent = 'در حال آپلود…';
+      filesBarEl.style.width = '4%';
+      setFilesMsg('در حال آپلود «' + label + '» (' + fa(idx) + ' از ' + fa(total) + ')…', 'info');
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', '/api/files/upload?name=' + encodeURIComponent(file.name || 'file'), true);
+      xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+      xhr.upload.onprogress = function (e) {
+        if (e.lengthComputable) filesBarEl.style.width = Math.max(6, Math.round((e.loaded / e.total) * 96)) + '%';
+      };
+      function fail(text) { failed = text; next(); }
+      xhr.onload = function () {
+        var j = null;
+        try { j = JSON.parse(xhr.responseText); } catch (e) {}
+        if (xhr.status === 200 && j && j.ok) {
+          filesBarEl.style.width = '100%';
+          state.files = j.items || [];
+          done++;
+          renderFiles(j.item && j.item.id);
+          setFilesMsg('فایل «' + label + '» اضافه شد. حالا زیر همان فایل در کادر توضیح بنویس با آن چه کار کنم.', 'ok');
+          next();
+        } else {
+          fail((j && j.error) || ('آپلود «' + label + '» ناموفق بود.'));
+        }
+      };
+      xhr.onerror = function () { fail('ارتباط با سرور قطع شد؛ دوباره امتحان کن.'); };
+      xhr.send(file);
+    }
+    next();
+  }
+
+  function removeFileItem(id, name) {
+    if (!confirm('فایل «' + name + '» و توضیحش حذف شود؟')) return;
+    fetch('/api/files/remove', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: id })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok) {
+        state.files = j.items || [];
+        renderFiles();
+        setFilesMsg('فایل حذف شد.', 'info');
+        toast('فایل حذف شد');
+      } else {
+        setFilesMsg((j && j.error) || 'حذف ناموفق بود.', 'err');
+      }
+    }).catch(function () { setFilesMsg('ارتباط با سرور برقرار نشد.', 'err'); });
+  }
+
+  filesInputEl.addEventListener('change', function () {
+    var list = Array.prototype.slice.call(this.files || []);
+    this.value = '';
+    if (list.length) uploadFilesQueue(list);
+  });
+
+  SLOTS.forEach(buildCard);
+  refresh();
+})();
+</script>
+</body>
+</html>

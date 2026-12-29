@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#111512">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>سپرِ پارس | سامانهٔ فرماندهی و عملیات</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23111512'/%3E%3Cpath d='M32 7l19 6.2v15.6c0 11.5-7.7 19.8-19 24.2C20.7 48.6 13 40.3 13 28.8V13.2z' fill='none' stroke='%23B49A69' stroke-width='3'/%3E%3Cpath d='M32 18l2.4 8.6v4.2l11.6 7v3.2l-11.6-3.8-.8 6.6 4.4 2.8v2.4L32 46.8l-6 2.2v-2.4l4.4-2.8-.8-6.6-11.6 3.8v-3.2l11.6-7v-4.2z' fill='%23A9BA98'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=0.7">
+<link rel="stylesheet" href="css/fusion.css?v=0.7">
+<link rel="stylesheet" href="css/armory.css?v=0.7">
+</head>
+<body>
+<div id="app" class="app is-loading">
+
+  <!-- ============ Main menu layers: backdrop → grade → atmosphere → hero jet → UI ============ -->
+  <div class="bg-layer" aria-hidden="true">
+    <img id="menuBg" class="menu-bg" alt="" decoding="async" fetchpriority="high">
+  </div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="fallback-bg" aria-hidden="true"></div>
+  <div class="grade" aria-hidden="true"></div>
+  <div class="atmo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cinema-fx" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <div class="hero-deck" aria-hidden="true"><i class="hd-glow"></i><i class="hd-rim"></i><i class="hd-pad"></i></div>
+  <img id="heroJet" class="hero-jet" alt="" decoding="async">
+  <!-- missile layer + exhaust flame (split from hero-jet by tools/split-hero.py); launches once on entry -->
+  <div class="hero-rig" id="missileRig" aria-hidden="true">
+    <img id="missileLayer" class="missile-layer" alt="" decoding="async">
+    <span class="m-flame">
+      <i class="fl-glow"></i>
+      <i class="fl-outer"></i>
+      <i class="fl-mid"></i>
+      <i class="fl-core"></i>
+    </span>
+    <i class="m-flash"></i>
+    <i class="m-ring"></i>
+  </div>
+  <div class="exhaust" id="exhaustLayer" aria-hidden="true"></div>
+  <div class="frame" aria-hidden="true"></div>
+  <div class="launch-veil" aria-hidden="true"></div>
+
+  <!-- ============ Top HUD: brand (right) · profile / wallet / settings (left) ============ -->
+  <header class="topbar">
+    <div class="brand" aria-label="سپرِ پارس">
+      <span class="crest" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <path class="crest-shield" d="M32 4.5 54 11.6v19.5c0 14-9.2 24.2-22 29.4C19.2 55.3 10 45.1 10 31.1V11.6z" fill="rgba(17,21,18,.5)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M32 10.5 48.6 15.8v15.2c0 11.2-7 19.4-16.6 23.6C22.4 50.4 15.4 42.2 15.4 31V15.8z" fill="none" stroke="currentColor" stroke-width="1" opacity=".38"/>
+          <path d="M32 19l2.6 9.4v4.8l13.6 8.2v3.6l-13.6-4.4-1 7.8 5.4 3.4v2.6L32 52.2l-7 2.2v-2.6l5.4-3.4-1-7.8-13.6 4.4v-3.6l13.6-8.2v-4.8z" fill="currentColor"/>
+        </svg>
+      </span>
+      <div class="brand-txt">
+        <span class="brand-kicker" aria-hidden="true">SEPAR PARS // COMMAND</span>
+        <h1 class="title">سپرِ پارس</h1>
+        <span class="brand-sub">سامانهٔ فرماندهی و عملیات</span>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="profile" title="پروندهٔ فرمانده">
+        <span class="avatar" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><circle cx="16" cy="11.6" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.8 26.6c1.2-5 5.1-7.9 10.2-7.9s9 2.9 10.2 7.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12.4 5.4 16 2.8l3.6 2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        </span>
+        <div class="p-meta">
+          <span class="p-name" id="pName">فرمانده</span>
+          <span class="p-rank">درجه: <b id="pRank">تازه‌کار</b><i class="p-dot" aria-hidden="true"></i><span id="pLevel">سطح ۱</span></span>
+        </div>
+        <div class="xp-wrap" title="تجربهٔ سطح">
+          <div class="xp" id="xpBar" role="progressbar" aria-label="تجربهٔ سطح" aria-valuemin="0" aria-valuemax="100" aria-valuenow="22"><span id="xpFill" style="width:22%"></span></div>
+          <span class="xp-txt"><b id="xpVal">۲۲</b> از ۱۰۰ تجربه</span>
+        </div>
+      </div>
+
+      <div class="wallet">
+        <span class="chip coin" title="سکه‌های بازی">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.6l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="currentColor"/></svg>
+          <b id="coinVal">۲٬۵۰۰</b><small>سکه</small>
+        </span>
+        <span class="chip gem" title="الماس">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8h10l4 5L12 19.8 3 9.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3.4 9.8h17.2M9.3 5 8 9.7 12 19.2 16 9.7 14.7 5" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".7"/></svg>
+          <b id="gemVal">۱۲</b><small>الماس</small>
+        </span>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="btnSettings" aria-label="تنظیمات" title="تنظیمات" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M4 12h4m5 0h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="7" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="17" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ Command panel (right side, RTL) ============ -->
+  <main class="menu">
+    <nav class="actions" aria-label="فرمان‌های اصلی">
+      <div class="cmd-head" aria-hidden="true"><span>مرکز فرماندهی</span><i></i></div>
+
+      <button class="btn btn-primary" data-action="start" type="button">
+        <span class="btn-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 1.9v3.2M12 18.9v3.2M1.9 12h3.2M18.9 12h3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M15.1 8.4 8.3 12l6.8 3.6z" fill="currentColor"/></svg>
+        </span>
+        <span class="btn-txt"><b>شروع عملیات</b><small>اعلام مأموریت و ورود به میدان نبرد</small></span>
+        <span class="btn-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+
+      <button class="btn btn-secondary" data-action="shop" type="button">
+        <span class="btn-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3.2 20 6.6v6.1c0 4.4-3.2 7.6-8 9.5-4.8-1.9-8-5.1-8-9.5V6.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.2 10.3h7.6M8.2 13.7h7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 8.1v8.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="btn-txt"><b>زرادخانه</b><small>جنگنده‌ها، موشک‌ها و مین‌ها</small></span>
+        <span class="badge">فاز ۲</span>
+      </button>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" data-action="settings" type="button">
+          <span class="btn-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M4 12h4m5 0h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="7" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="17" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </span>
+          <span class="btn-txt"><b>تنظیمات</b></span>
+        </button>
+        <button class="btn btn-ghost" data-action="about" type="button">
+          <span class="btn-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 10.8v5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></svg>
+          </span>
+          <span class="btn-txt"><b>دربارهٔ بازی</b></span>
+        </button>
+      </div>
+    </nav>
+  </main>
+
+  <!-- ============ Slim status bar ============ -->
+  <footer class="footbar">
+    <span class="fb-status"><i class="phase-dot" aria-hidden="true"></i>وضعیت پایگاه: <b>آماده‌باش</b></span>
+    <span class="fb-sep" aria-hidden="true"></span>
+    <span class="fb-conn" id="connStatus"><i aria-hidden="true"></i>اتصال: <b>پایدار</b></span>
+    <span class="fb-sep" aria-hidden="true"></span>
+    <span class="fb-phase" id="phaseLabel">فاز ۲ از ۳ — زرادخانه</span>
+    <span class="fb-sep" aria-hidden="true"></span>
+    <span class="ver">نسخهٔ ۰.۷</span>
+    <button class="fb-sound" id="btnSound" type="button" aria-label="صدای بازی" title="صدای بازی">
+      <svg class="ic-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.4L12 5.6v12.8L7.4 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.4 9.2a4.2 4.2 0 0 1 0 5.6M18 6.8a7.6 7.6 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="ic-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.4L12 5.6v12.8L7.4 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>صدا: <b id="soundLbl">روشن</b></span>
+    </button>
+  </footer>
+
+  <!-- ============ Phase 2: armory ============ -->
+  <section class="armory" id="armory" aria-hidden="true" aria-label="زرادخانه">
+    <div class="arm-back" aria-hidden="true">
+      <img class="arm-bg-img" id="armBg" src="assets/armory-bg.svg" alt="" decoding="async">
+      <i class="arm-bg-shade"></i>
+    </div>
+
+    <!-- صحنهٔ سه‌بعدی: آشیانه + مدل سلاح؛ همهٔ پنل‌ها روی آن شناورند -->
+    <div class="arm-stage" id="armStage">
+      <canvas class="arm-canvas" id="armCanvas" aria-label="نمای سه‌بعدی تجهیز — برای چرخاندن بکشید"></canvas>
+      <div class="arm-vignette" aria-hidden="true"></div>
+
+      <!-- نوار بالایی باریک: بازگشت، عنوان، سکه -->
+      <header class="arm-top">
+        <button class="arm-back-btn" id="armBack" type="button" aria-label="بازگشت به منوی اصلی" title="بازگشت (Esc)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>بازگشت</span>
+        </button>
+        <div class="arm-heading">
+          <h2 id="armTitle">زرادخانه</h2>
+          <span class="arm-kicker" id="armKicker">۱۵ سامانهٔ ایرانی · ۵ جنگنده · ۵ موشک · ۵ مین</span>
+        </div>
+        <div class="arm-wallet" title="سکه‌های بازی" aria-label="سکه‌های بازی">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.6l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="currentColor"/></svg>
+          <small>موجودی</small><b id="armCoins">۲٬۵۰۰</b><span>سکه</span>
+        </div>
+      </header>
+
+      <!-- دسته‌بندی‌ها: نوار فشردهٔ شناور بالای صحنه -->
+      <nav class="arm-rail" id="armChips" role="tablist" aria-label="دسته‌بندی تجهیزات"></nav>
+
+      <!-- پنل ویژگی‌ها: شیشهٔ گرافیتی نیمه‌شفاف در سمت چپ (~۲۰٪ عرض) -->
+      <aside class="arm-panel" id="armPanel" aria-label="ویژگی‌ها">
+        <div class="arm-stage-head">
+          <span class="arm-tag" id="armCatTag">جنگنده</span>
+          <div class="arm-stage-name" id="armStageName"></div>
+        </div>
+        <div class="arm-panel-scroll" id="armPanelScroll"></div>
+      </aside>
+
+      <!-- دکمه‌های گرد قبلی/بعدی در دو سوی مدل -->
+      <button class="arm-nav prev" id="armPrev" type="button" aria-label="تجهیز قبلی" title="تجهیز قبلی">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="arm-nav next" id="armNext" type="button" aria-label="تجهیز بعدی" title="تجهیز بعدی">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- قیمت در گوشهٔ کوچک بالا-چپ -->
+      <div class="arm-price-corner" id="armPriceCorner" title="قیمت تجهیز">
+        <small>قیمت</small><b id="armPrice">۰</b><span>سکه</span>
+      </div>
+
+      <!-- پنل خرید پایین-وسط -->
+      <div class="arm-buy" id="armBuyBox" role="group" aria-label="خرید تجهیز">
+        <button class="arm-buy-btn" id="armBuy" type="button">خرید</button>
+      </div>
+
+      <!-- ابزارهای نما: بازنشانی -->
+      <div class="arm-tools">
+        <button class="arm-tool" id="armReset" type="button" title="بازگشت به نمای اولیه">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5v4.2h4.2M5.4 9.5A7.4 7.4 0 1 1 4.9 15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>بازنشانی</span>
+        </button>
+      </div>
+
+      <!-- حالت بارگذاری محیط/نمایشگر -->
+      <div class="arm-load" id="armLoad" hidden role="status" aria-live="polite">
+        <i class="arm-spin" aria-hidden="true"></i>
+        <b>در حال آماده‌سازی آشیانه…</b>
+        <small>نمای سه‌بعدی و مدل سلاح بارگذاری می‌شود</small>
+      </div>
+
+      <!-- خطای بارگذاری محیط سه‌بعدی (مدل سلاح همچنان نمایش داده می‌شود) -->
+      <div class="arm-env-err" id="armEnvErr" hidden role="alert">
+        <b>محیط آشیانه بارگذاری نشد</b>
+        <p>مدل سلاح نمایش داده می‌شود، اما صحنهٔ سه‌بعدی آشیانه در دسترس نیست. اتصال یا حافظهٔ دستگاه را بررسی کن.</p>
+        <button class="arm-tool solid" id="armEnvRetry" type="button">تلاش دوباره برای بارگذاری آشیانه</button>
+      </div>
+
+      <!-- جایگزین هنگام در دسترس نبودن WebGL: تصویر مرجع + تلاش دوباره -->
+      <div class="arm-fallback" id="armFallback" hidden>
+        <img id="armFallbackImg" alt="" decoding="async">
+        <div class="arm-fb-txt">
+          <b>نمایش سه‌بعدی فعال نشد</b>
+          <p>مرورگر یا دستگاه تو WebGL را در اختیار این بازی نگذاشت؛ تصویر مرجع تجهیز نمایش داده می‌شود. بقیهٔ امکانات زرادخانه در دسترس است.</p>
+          <button class="arm-tool solid" id="armRetry" type="button">تلاش دوباره</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- نوار افقی تجهیزات: تصویرمحور، پایین صفحه -->
+    <div class="arm-strip-wrap" id="armStripWrap">
+      <div class="arm-strip" id="armStrip" role="listbox" aria-label="فهرست تجهیزات"></div>
+    </div>
+
+    <!-- in-app purchase confirmation -->
+    <div class="buy-dialog" id="buyDialog" aria-hidden="true">
+      <div class="buy-backdrop" data-buy-cancel></div>
+      <section class="buy-sheet" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
+        <span class="buy-kicker">تأیید خرید</span>
+        <h3 id="buyTitle">خرید تجهیز</h3>
+        <p id="buyText"></p>
+        <dl class="buy-sum">
+          <div><dt>قیمت</dt><dd id="buyPrice">۰ سکه</dd></div>
+          <div><dt>موجودی فعلی</dt><dd id="buyHave">۰ سکه</dd></div>
+          <div><dt>موجودی پس از خرید</dt><dd id="buyLeft">۰ سکه</dd></div>
+        </dl>
+        <p class="buy-fine">پرداخت فقط با سکهٔ درون‌بازی انجام می‌شود؛ پول واقعی مصرف نمی‌شود.</p>
+        <div class="buy-actions">
+          <button class="buy-ok" id="buyOk" type="button">تأیید و خرید</button>
+          <button class="buy-cancel" id="buyCancel" type="button">انصراف</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Modal (settings / about / briefing) -->
+  <div class="modal-root" id="modalRoot" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <section class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-head">
+        <div>
+          <span class="modal-kicker" id="modalKicker">سپرِ پارس</span>
+          <h2 id="modalTitle">عنوان</h2>
+        </div>
+        <button class="icon-btn modal-x" data-close aria-label="بستن" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="modal-body" id="modalBody"></div>
+    </section>
+  </div>
+
+  <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+
+  <!-- Boot splash -->
+  <div class="boot" id="boot">
+    <div class="boot-crest" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><path d="M32 5 53 11.6v19.2c0 13.8-9.1 23.9-21 29C20.1 54.7 11 44.6 11 30.8V11.6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 19l2.6 9.4v4.8l13.6 8.2v3.6l-13.6-4.4-1 7.8 5.4 3.4v2.6L32 52.2l-7 2.2v-2.6l5.4-3.4-1-7.8-13.6 4.4v-3.6l13.6-8.2v-4.8z" fill="currentColor"/></svg>
+    </div>
+    <div class="boot-title">سپرِ پارس</div>
+    <div class="boot-bar" aria-hidden="true"><i></i></div>
+    <div class="boot-sub" id="bootSub">در حال بارگذاری سامانه…</div>
+  </div>
+
+  <!-- Portrait gate: the game is landscape-only -->
+  <div class="rotate-gate" id="rotateGate" role="dialog" aria-label="چرخاندن گوشی">
+    <div class="rg-inner">
+      <svg class="rg-icon" viewBox="0 0 96 96" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="36" y="18" width="26" height="50" rx="4"/>
+          <path d="M45 61h8"/>
+          <path d="M24 34a28 28 0 0 0 12 34M24 34l7 .8M24 34l-.4-7"/>
+          <path d="M72 62a28 28 0 0 0-12-34M72 62l-7-.8M72 62l.4 7"/>
+        </g>
+      </svg>
+      <h2>گوشی را افقی بگیرید</h2>
+      <p>این بازی برای حالت افقی طراحی شده است. چرخش خودکار صفحه را روشن کن و گوشی را بچرخان.</p>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js?v=0.7"></script>
+</body>
+</html>

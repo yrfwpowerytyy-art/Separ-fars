@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تست</title>
+  <style>
+    body { background: #0B100D; color: white; font-family: monospace; padding: 10px; }
+    #log { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>تست Godot</h1>
+  <canvas id="canvas" style="display:block;width:100%;height:300px;background:#222"></canvas>
+  <div id="log"></div>
+  <script>
+    const log = document.getElementById('log');
+    function append(msg) { log.textContent += msg + '\n'; }
+    window.onerror = function(msg, src, line, col, err) {
+      append('❌ onerror: ' + msg);
+      if (err) append(err.stack);
+    };
+    append('✅ starting...');
+    append('📦 fetch godot.wasm...');
+    fetch('godot.wasm').then(r => {
+      append('✅ wasm status: ' + r.status);
+      return r.arrayBuffer();
+    }).then(buf => {
+      append('✅ wasm bytes: ' + buf.byteLength);
+      append('📦 fetch godot.pck...');
+      return fetch('godot.pck');
+    }).then(r => {
+      append('✅ pck status: ' + r.status);
+      return r.arrayBuffer();
+    }).then(buf => {
+      append('✅ pck bytes: ' + buf.byteLength);
+      append('🚀 loading godot.js...');
+      const script = document.createElement('script');
+      script.src = 'godot.js';
+      script.onload = function() {
+        append('✅ godot.js loaded');
+        try {
+          const engine = new Engine({executable:'godot',mainPack:'godot.pck',unloadAfterInit:false});
+          append('🚀 calling startGame...');
+          engine.startGame().then(
+            ()=>append('✅ started!'),
+            e=>append('❌ startGame: '+e.message+'\n'+e.stack)
+          );
+        } catch(e) {
+          append('❌ init: '+e.message+'\n'+e.stack);
+        }
+      };
+      script.onerror = function() { append('❌ godot.js onerror'); };
+      document.head.appendChild(script);
+    }).catch(e => {
+      append('❌ fetch: '+e.message);
+    });
+  </script>
+</body>
+</html>

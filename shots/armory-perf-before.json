@@ -1,0 +1,621 @@
+{
+  "label": "before",
+  "at": "2026-12-27T16:41:41.447Z",
+  "sizes": {
+    "844x390@1": {
+      "openMs": 27163,
+      "first": {
+        "calls": 193,
+        "tris": 21534,
+        "points": 0,
+        "lines": 0,
+        "geometries": 203,
+        "textures": 12,
+        "programs": 11,
+        "envMeshes": 14,
+        "envTris": 7796,
+        "weaponMeshes": 177,
+        "dpr": 1,
+        "canvas": [
+          844,
+          390
+        ],
+        "quality": "high",
+        "auto": true,
+        "shadow": true,
+        "shadowMap": 1024,
+        "context": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 128 bits), OpenGL ES 3.2)"
+      },
+      "perWeapon": {
+        "f14": {
+          "syncMs": 31737.1,
+          "calls": 193,
+          "tris": 21534,
+          "geometries": 203,
+          "textures": 12,
+          "programs": 11,
+          "weaponMeshes": 177,
+          "weaponMats": 64,
+          "weaponTris": 13316
+        },
+        "mig29": {
+          "syncMs": 502.4,
+          "calls": 190,
+          "tris": 21310,
+          "geometries": 200,
+          "textures": 12,
+          "programs": 11,
+          "weaponMeshes": 174,
+          "weaponMats": 63,
+          "weaponTris": 13120
+        },
+        "f4": {
+          "syncMs": 472.2,
+          "calls": 195,
+          "tris": 20942,
+          "geometries": 205,
+          "textures": 12,
+          "programs": 10,
+          "weaponMeshes": 179,
+          "weaponMats": 64,
+          "weaponTris": 12604
+        },
+        "su24": {
+          "syncMs": 464.7,
+          "calls": 200,
+          "tris": 21402,
+          "geometries": 210,
+          "textures": 12,
+          "programs": 11,
+          "weaponMeshes": 184,
+          "weaponMats": 62,
+          "weaponTris": 13156
+        },
+        "kowsar": {
+          "syncMs": 454.8,
+          "calls": 182,
+          "tris": 20810,
+          "geometries": 192,
+          "textures": 12,
+          "programs": 11,
+          "weaponMeshes": 166,
+          "weaponMats": 62,
+          "weaponTris": 12592
+        },
+        "fattah": {
+          "syncMs": 145.8,
+          "calls": 51,
+          "tris": 11630,
+          "geometries": 62,
+          "textures": 12,
+          "programs": 8,
+          "weaponMeshes": 36,
+          "weaponMats": 21,
+          "weaponTris": 3832
+        },
+        "kheibar": {
+          "syncMs": 115.4,
+          "calls": 50,
+          "tris": 11614,
+          "geometries": 61,
+          "textures": 12,
+          "programs": 8,
+          "weaponMeshes": 35,
+          "weaponMats": 21,
+          "weaponTris": 3816
+        },
+        "emad": {
+          "syncMs": 136.7,
+          "calls": 57,
+          "tris": 12738,
+          "geometries": 68,
+          "textures": 12,
+          "programs": 8,
+          "weaponMeshes": 42,
+          "weaponMats": 22,
+          "weaponTris": 4940
+        },
+        "sejjil": {
+          "syncMs": 156.1,
+          "calls": 66,
+          "tris": 14086,
+          "geometries": 77,
+          "textures": 12,
+          "programs": 8,
+          "weaponMeshes": 51,
+          "weaponMats": 25,
+          "weaponTris": 6288
+        },
+        "soumar": {
+          "syncMs": 173.1,
+          "calls": 47,
+          "tris": 11322,
+          "geometries": 58,
+          "textures": 12,
+          "programs": 9,
+          "weaponMeshes": 32,
+          "weaponMats": 18,
+          "weaponTris": 3524
+        },
+        "ym3": {
+          "syncMs": 95.3,
+          "calls": 53,
+          "tris": 11824,
+          "geometries": 64,
+          "textures": 12,
+          "programs": 7,
+          "weaponMeshes": 38,
+          "weaponMats": 9,
+          "weaponTris": 4026
+        },
+        "maham1": {
+          "syncMs": 156.9,
+          "calls": 83,
+          "tris": 20692,
+          "geometries": 94,
+          "textures": 12,
+          "programs": 7,
+          "weaponMeshes": 68,
+          "weaponMats": 11,
+          "weaponTris": 12894
+        },
+        "maham2": {
+          "syncMs": 163.1,
+          "calls": 94,
+          "tris": 20256,
+          "geometries": 105,
+          "textures": 12,
+          "programs": 8,
+          "weaponMeshes": 79,
+          "weaponMats": 10,
+          "weaponTris": 12458
+        },
+        "maham3": {
+          "syncMs": 242.5,
+          "calls": 77,
+          "tris": 20758,
+          "geometries": 88,
+          "textures": 13,
+          "programs": 9,
+          "weaponMeshes": 62,
+          "weaponMats": 11,
+          "weaponTris": 12960
+        },
+        "sadaf2": {
+          "syncMs": 112.4,
+          "calls": 84,
+          "tris": 21788,
+          "geometries": 95,
+          "textures": 12,
+          "programs": 7,
+          "weaponMeshes": 69,
+          "weaponMats": 12,
+          "weaponTris": 13990
+        }
+      },
+      "frames": {
+        "autoOn": {
+          "n": 12,
+          "median": 200,
+          "p95": 216.7
+        },
+        "autoOnFrames400": 2,
+        "autoOffFrames800": 4
+      },
+      "mem": {
+        "usedJSHeapMB": 14.8,
+        "totalJSHeapMB": 26.9
+      }
+    },
+    "844x390@2": {
+      "openMs": 11724,
+      "first": {
+        "calls": 193,
+        "tris": 21534,
+        "points": 0,
+        "lines": 0,
+        "geometries": 203,
+        "textures": 12,
+        "programs": 11,
+        "envMeshes": 14,
+        "envTris": 7796,
+        "weaponMeshes": 177,
+        "dpr": 1.65,
+        "canvas": [
+          844,
+          390
+        ],
+        "quality": "high",
+        "auto": true,
+        "shadow": true,
+        "shadowMap": 1024,
+        "context": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 128 bits), OpenGL ES 3.2)"
+      },
+      "perWeapon": {
+        "f14": {
+          "syncMs": 70908.6,
+          "calls": 193,
+          "tris": 21534,
+          "geometries": 203,
+          "textures": 12,
+          "programs": 11,
+          "weaponMeshes": 177,
+          "weaponMats": 64,
+          "weaponTris": 13316
+        },
+        "mig29": {
+          "syncMs": 698.4,
+          "calls": 190,
+          "tris": 21310,
+          "geometries": 200,
+          "textures": 12,
+          "programs": 11,
+          "weaponMeshes": 174,
+          "weaponMats": 63,
+          "weaponTris": 13120
+        },
+        "f4": {
+          "syncMs": 645.1,
+          "calls": 195,
+          "tris": 20942,
+          "geometries": 205,
+          "textures": 12,
+          "programs": 10,
+          "weaponMeshes": 179,
+          "weaponMats": 64,
+          "weaponTris": 12604
+        },
+        "su24": {
+          "syncMs": 593.8,
+          "calls": 200,
+          "tris": 21402,
+          "geometries": 210,
+          "textures": 12,
+          "programs": 11,
+          "weaponMeshes": 184,
+          "weaponMats": 62,
+          "weaponTris": 13156
+        },
+        "kowsar": {
+          "syncMs": 612.6,
+          "calls": 182,
+          "tris": 20810,
+          "geometries": 192,
+          "textures": 12,
+          "programs": 11,
+          "weaponMeshes": 166,
+          "weaponMats": 62,
+          "weaponTris": 12592
+        },
+        "fattah": {
+          "syncMs": 123.5,
+          "calls": 51,
+          "tris": 11630,
+          "geometries": 62,
+          "textures": 12,
+          "programs": 8,
+          "weaponMeshes": 36,
+          "weaponMats": 21,
+          "weaponTris": 3832
+        },
+        "kheibar": {
+          "syncMs": 109.1,
+          "calls": 50,
+          "tris": 11614,
+          "geometries": 61,
+          "textures": 12,
+          "programs": 8,
+          "weaponMeshes": 35,
+          "weaponMats": 21,
+          "weaponTris": 3816
+        },
+        "emad": {
+          "syncMs": 121.8,
+          "calls": 57,
+          "tris": 12738,
+          "geometries": 68,
+          "textures": 12,
+          "programs": 8,
+          "weaponMeshes": 42,
+          "weaponMats": 22,
+          "weaponTris": 4940
+        },
+        "sejjil": {
+          "syncMs": 118.9,
+          "calls": 66,
+          "tris": 14086,
+          "geometries": 77,
+          "textures": 12,
+          "programs": 8,
+          "weaponMeshes": 51,
+          "weaponMats": 25,
+          "weaponTris": 6288
+        },
+        "soumar": {
+          "syncMs": 146.7,
+          "calls": 47,
+          "tris": 11322,
+          "geometries": 58,
+          "textures": 12,
+          "programs": 9,
+          "weaponMeshes": 32,
+          "weaponMats": 18,
+          "weaponTris": 3524
+        },
+        "ym3": {
+          "syncMs": 94.1,
+          "calls": 53,
+          "tris": 11824,
+          "geometries": 64,
+          "textures": 12,
+          "programs": 7,
+          "weaponMeshes": 38,
+          "weaponMats": 9,
+          "weaponTris": 4026
+        },
+        "maham1": {
+          "syncMs": 122.2,
+          "calls": 83,
+          "tris": 20692,
+          "geometries": 94,
+          "textures": 12,
+          "programs": 7,
+          "weaponMeshes": 68,
+          "weaponMats": 11,
+          "weaponTris": 12894
+        },
+        "maham2": {
+          "syncMs": 152.3,
+          "calls": 94,
+          "tris": 20256,
+          "geometries": 105,
+          "textures": 12,
+          "programs": 8,
+          "weaponMeshes": 79,
+          "weaponMats": 10,
+          "weaponTris": 12458
+        },
+        "maham3": {
+          "syncMs": 185.2,
+          "calls": 77,
+          "tris": 20758,
+          "geometries": 88,
+          "textures": 13,
+          "programs": 9,
+          "weaponMeshes": 62,
+          "weaponMats": 11,
+          "weaponTris": 12960
+        },
+        "sadaf2": {
+          "syncMs": 106.3,
+          "calls": 84,
+          "tris": 21788,
+          "geometries": 95,
+          "textures": 12,
+          "programs": 7,
+          "weaponMeshes": 69,
+          "weaponMats": 12,
+          "weaponTris": 13990
+        }
+      },
+      "frames": {
+        "autoOn": {
+          "n": 7,
+          "median": 333.2,
+          "p95": 383.3
+        },
+        "autoOnFrames400": 1,
+        "autoOffFrames800": 4
+      },
+      "mem": {
+        "usedJSHeapMB": 15.8,
+        "totalJSHeapMB": 32.4
+      }
+    },
+    "1280x720@1": {
+      "openMs": 3834,
+      "first": {
+        "calls": 193,
+        "tris": 21534,
+        "points": 0,
+        "lines": 0,
+        "geometries": 203,
+        "textures": 12,
+        "programs": 11,
+        "envMeshes": 14,
+        "envTris": 7796,
+        "weaponMeshes": 177,
+        "dpr": 1,
+        "canvas": [
+          1280,
+          720
+        ],
+        "quality": "high",
+        "auto": true,
+        "shadow": true,
+        "shadowMap": 1024,
+        "context": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 128 bits), OpenGL ES 3.2)"
+      },
+      "perWeapon": {
+        "f14": {
+          "syncMs": 23170.1,
+          "calls": 193,
+          "tris": 21534,
+          "geometries": 203,
+          "textures": 12,
+          "programs": 11,
+          "weaponMeshes": 177,
+          "weaponMats": 64,
+          "weaponTris": 13316
+        },
+        "mig29": {
+          "syncMs": 674.8,
+          "calls": 190,
+          "tris": 21310,
+          "geometries": 200,
+          "textures": 12,
+          "programs": 11,
+          "weaponMeshes": 174,
+          "weaponMats": 63,
+          "weaponTris": 13120
+        },
+        "f4": {
+          "syncMs": 614.6,
+          "calls": 195,
+          "tris": 20942,
+          "geometries": 205,
+          "textures": 12,
+          "programs": 10,
+          "weaponMeshes": 179,
+          "weaponMats": 64,
+          "weaponTris": 12604
+        },
+        "su24": {
+          "syncMs": 718.4,
+          "calls": 200,
+          "tris": 21402,
+          "geometries": 210,
+          "textures": 12,
+          "programs": 11,
+          "weaponMeshes": 184,
+          "weaponMats": 62,
+          "weaponTris": 13156
+        },
+        "kowsar": {
+          "syncMs": 618.1,
+          "calls": 182,
+          "tris": 20810,
+          "geometries": 192,
+          "textures": 12,
+          "programs": 11,
+          "weaponMeshes": 166,
+          "weaponMats": 62,
+          "weaponTris": 12592
+        },
+        "fattah": {
+          "syncMs": 118.3,
+          "calls": 51,
+          "tris": 11630,
+          "geometries": 62,
+          "textures": 12,
+          "programs": 8,
+          "weaponMeshes": 36,
+          "weaponMats": 21,
+          "weaponTris": 3832
+        },
+        "kheibar": {
+          "syncMs": 115.1,
+          "calls": 50,
+          "tris": 11614,
+          "geometries": 61,
+          "textures": 12,
+          "programs": 8,
+          "weaponMeshes": 35,
+          "weaponMats": 21,
+          "weaponTris": 3816
+        },
+        "emad": {
+          "syncMs": 135.2,
+          "calls": 57,
+          "tris": 12738,
+          "geometries": 68,
+          "textures": 12,
+          "programs": 8,
+          "weaponMeshes": 42,
+          "weaponMats": 22,
+          "weaponTris": 4940
+        },
+        "sejjil": {
+          "syncMs": 117.3,
+          "calls": 66,
+          "tris": 14086,
+          "geometries": 77,
+          "textures": 12,
+          "programs": 8,
+          "weaponMeshes": 51,
+          "weaponMats": 25,
+          "weaponTris": 6288
+        },
+        "soumar": {
+          "syncMs": 196.2,
+          "calls": 47,
+          "tris": 11322,
+          "geometries": 58,
+          "textures": 12,
+          "programs": 9,
+          "weaponMeshes": 32,
+          "weaponMats": 18,
+          "weaponTris": 3524
+        },
+        "ym3": {
+          "syncMs": 87.8,
+          "calls": 53,
+          "tris": 11824,
+          "geometries": 64,
+          "textures": 12,
+          "programs": 7,
+          "weaponMeshes": 38,
+          "weaponMats": 9,
+          "weaponTris": 4026
+        },
+        "maham1": {
+          "syncMs": 109,
+          "calls": 83,
+          "tris": 20692,
+          "geometries": 94,
+          "textures": 12,
+          "programs": 7,
+          "weaponMeshes": 68,
+          "weaponMats": 11,
+          "weaponTris": 12894
+        },
+        "maham2": {
+          "syncMs": 140.8,
+          "calls": 94,
+          "tris": 20256,
+          "geometries": 105,
+          "textures": 12,
+          "programs": 8,
+          "weaponMeshes": 79,
+          "weaponMats": 10,
+          "weaponTris": 12458
+        },
+        "maham3": {
+          "syncMs": 161.3,
+          "calls": 77,
+          "tris": 20758,
+          "geometries": 88,
+          "textures": 13,
+          "programs": 9,
+          "weaponMeshes": 62,
+          "weaponMats": 11,
+          "weaponTris": 12960
+        },
+        "sadaf2": {
+          "syncMs": 128.1,
+          "calls": 84,
+          "tris": 21788,
+          "geometries": 95,
+          "textures": 12,
+          "programs": 7,
+          "weaponMeshes": 69,
+          "weaponMats": 12,
+          "weaponTris": 13990
+        }
+      },
+      "frames": {
+        "autoOn": {
+          "n": 6,
+          "median": 433.2,
+          "p95": 466.7
+        },
+        "autoOnFrames400": 0,
+        "autoOffFrames800": 2
+      },
+      "mem": {
+        "usedJSHeapMB": 13.8,
+        "totalJSHeapMB": 24.4
+      }
+    }
+  }
+}

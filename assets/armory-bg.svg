@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050d18"/>
+      <stop offset=".28" stop-color="#0b2036"/>
+      <stop offset=".48" stop-color="#183a5a"/>
+      <stop offset=".585" stop-color="#3f5c78"/>
+      <stop offset=".625" stop-color="#6a6470"/>
+      <stop offset=".64" stop-color="#131f2d"/>
+      <stop offset="1" stop-color="#050a11"/>
+    </linearGradient>
+    <radialGradient id="glowL" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(330 545) scale(560 250)">
+      <stop offset="0" stop-color="#ffb46a" stop-opacity=".42"/>
+      <stop offset=".45" stop-color="#e88a55" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#e88a55" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowR" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1230 530) scale(520 220)">
+      <stop offset="0" stop-color="#8fc4ff" stop-opacity=".3"/>
+      <stop offset=".5" stop-color="#5b93d6" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#5b93d6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff6df" stop-opacity="1"/>
+      <stop offset=".22" stop-color="#ffd89a" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#ffb45c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe4b8" stop-opacity=".34"/>
+      <stop offset=".7" stop-color="#ffdca6" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#ffdca6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a2a3c"/>
+      <stop offset=".25" stop-color="#101d2c"/>
+      <stop offset="1" stop-color="#060c14"/>
+    </linearGradient>
+    <radialGradient id="vig" cx=".5" cy=".46" r=".78">
+      <stop offset=".45" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".72"/>
+    </radialGradient>
+    <linearGradient id="bldg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13283e"/>
+      <stop offset="1" stop-color="#08131f"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d3956"/>
+      <stop offset="1" stop-color="#0c1c2e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- آسمان -->
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#glowL)"/>
+  <rect width="1600" height="900" fill="url(#glowR)"/>
+  <!-- ستاره‌های کم‌نور -->
+  <g fill="#cfe4ff" opacity=".5">
+    <circle cx="180" cy="80" r="1.3"/><circle cx="420" cy="52" r="1"/><circle cx="560" cy="140" r="1.1"/>
+    <circle cx="760" cy="70" r="1.2"/><circle cx="980" cy="110" r=".9"/><circle cx="1210" cy="60" r="1.3"/>
+    <circle cx="1380" cy="150" r="1"/><circle cx="1490" cy="88" r="1.1"/><circle cx="300" cy="180" r=".8"/>
+    <circle cx="1090" cy="40" r=".9"/><circle cx="660" cy="30" r=".8"/><circle cx="1420" cy="240" r=".8"/>
+  </g>
+  <!-- ابرهای نازک دم‌رنگ -->
+  <g opacity=".22" fill="#8aa4c2">
+    <ellipse cx="420" cy="430" rx="330" ry="22"/>
+    <ellipse cx="900" cy="470" rx="420" ry="18"/>
+    <ellipse cx="1320" cy="420" rx="260" ry="16"/>
+    <ellipse cx="240" cy="480" rx="200" ry="14"/>
+  </g>
+
+  <!-- رشته‌کوه دور -->
+  <path d="M0 560 L120 512 L220 536 L330 474 L430 520 L540 486 L650 532 L760 492 L870 524 L980 478 L1100 526 L1210 496 L1320 534 L1440 488 L1540 522 L1600 506 L1600 590 L0 590 Z" fill="#0d2237" opacity=".92"/>
+  <path d="M0 578 L160 548 L300 566 L470 530 L640 566 L820 540 L1000 570 L1180 542 L1360 572 L1520 544 L1600 560 L1600 600 L0 600 Z" fill="#091829"/>
+
+  <!-- خط افقی مه -->
+  <rect x="0" y="552" width="1600" height="46" fill="#a3c2e4" opacity=".07"/>
+
+  <!-- برج مراقبت -->
+  <g>
+    <rect x="296" y="408" width="30" height="160" fill="#0a1827"/>
+    <rect x="282" y="382" width="58" height="34" rx="4" fill="#122a42"/>
+    <rect x="288" y="387" width="46" height="14" fill="#ffd590" opacity=".85"/>
+    <rect x="282" y="380" width="58" height="4" fill="#1d3b5a"/>
+    <rect x="306" y="356" width="10" height="26" fill="#0a1827"/>
+    <rect x="292" y="338" width="38" height="18" rx="3" fill="#16304b"/>
+    <rect x="298" y="343" width="26" height="7" fill="#9fd0ff" opacity=".65"/>
+    <circle cx="311" cy="333" r="3.5" fill="#ff6a5a"/>
+    <circle cx="311" cy="333" r="9" fill="#ff6a5a" opacity=".25"/>
+  </g>
+
+  <!-- آشیانهٔ قوسی (سمت راست) -->
+  <g>
+    <path d="M1010 576 L1010 478 Q1240 392 1470 478 L1470 576 Z" fill="url(#bldg)"/>
+    <path d="M1010 478 Q1240 392 1470 478 L1470 492 Q1240 408 1010 492 Z" fill="url(#roof)"/>
+    <g stroke="#223f5e" stroke-width="2" opacity=".6" fill="none">
+      <path d="M1074 576 L1074 462"/><path d="M1138 576 L1138 438"/><path d="M1202 576 L1202 424"/>
+      <path d="M1266 576 L1266 420"/><path d="M1330 576 L1330 430"/><path d="M1394 576 L1394 452"/>
+    </g>
+    <rect x="1120" y="514" width="250" height="62" fill="#08131f"/>
+    <rect x="1128" y="522" width="234" height="8" fill="#9dc7f0" opacity=".22"/>
+    <rect x="1120" y="514" width="250" height="3" fill="#ffd28a" opacity=".55"/>
+    <g fill="#ffd48f" opacity=".72">
+      <rect x="1046" y="506" width="16" height="8"/><rect x="1076" y="498" width="16" height="8"/>
+      <rect x="1400" y="502" width="16" height="8"/><rect x="1430" y="510" width="16" height="8"/>
+    </g>
+    <!-- چراغ‌های آشیانه -->
+    <circle cx="1130" cy="530" r="26" fill="url(#lamp)" opacity=".55"/>
+    <circle cx="1245" cy="530" r="26" fill="url(#lamp)" opacity=".55"/>
+    <circle cx="1360" cy="530" r="26" fill="url(#lamp)" opacity=".55"/>
+  </g>
+
+  <!-- ساختمان‌های پشتیبانی -->
+  <g fill="#0a1727">
+    <rect x="60" y="520" width="160" height="60"/>
+    <rect x="120" y="500" width="70" height="22"/>
+    <rect x="520" y="534" width="240" height="46"/>
+    <rect x="560" y="516" width="90" height="20"/>
+    <rect x="780" y="526" width="150" height="54"/>
+  </g>
+  <g fill="#ffd38c" opacity=".65">
+    <rect x="78" y="532" width="10" height="6"/><rect x="104" y="532" width="10" height="6"/><rect x="150" y="532" width="10" height="6"/>
+    <rect x="544" y="546" width="12" height="6"/><rect x="590" y="546" width="12" height="6"/><rect x="668" y="546" width="12" height="6"/>
+    <rect x="806" y="542" width="12" height="6"/><rect x="880" y="542" width="12" height="6"/>
+  </g>
+  <!-- رادار گنبدی -->
+  <g>
+    <rect x="452" y="512" width="34" height="70" fill="#0a1827"/>
+    <rect x="430" y="500" width="78" height="14" rx="3" fill="#13304c"/>
+    <path d="M438 500 Q469 440 500 500 Z" fill="#1a3653"/>
+    <path d="M446 494 Q469 452 492 494" fill="none" stroke="#3e6b98" stroke-width="2" opacity=".7"/>
+  </g>
+  <!-- دکل‌های آنتن -->
+  <g stroke="#16304a" stroke-width="3" fill="none">
+    <path d="M700 580 L700 430 M686 580 L714 580 M690 470 L710 470 M688 500 L712 500 M692 440 L708 440"/>
+    <path d="M1564 580 L1564 410 M1552 580 L1576 580 M1555 450 L1573 450 M1552 480 L1576 480"/>
+  </g>
+  <circle cx="700" cy="428" r="4" fill="#ff5d52"/>
+  <circle cx="1564" cy="408" r="4" fill="#ff5d52"/>
+
+  <!-- زمین / آپرون -->
+  <rect x="0" y="580" width="1600" height="320" fill="url(#floor)"/>
+  <path d="M0 580 L1600 580 L1600 584 L0 584 Z" fill="#3a5878" opacity=".5"/>
+
+  <!-- پرتوهای نورافکن روی زمین -->
+  <g opacity=".55">
+    <polygon points="200,392 122,596 420,596" fill="url(#cone)"/>
+    <polygon points="1392,388 1260,600 1540,600" fill="url(#cone)"/>
+    <polygon points="860,360 770,592 1020,592" fill="url(#cone)" opacity=".7"/>
+  </g>
+
+  <!-- تیرهای نورافکن -->
+  <g>
+    <rect x="196" y="392" width="8" height="206" fill="#0d1f33"/>
+    <rect x="180" y="386" width="40" height="10" rx="2" fill="#1a3856"/>
+    <circle cx="200" cy="400" r="62" fill="url(#lamp)"/>
+    <circle cx="200" cy="400" r="16" fill="#fff3d8"/>
+
+    <rect x="1388" y="386" width="8" height="212" fill="#0d1f33"/>
+    <rect x="1370" y="380" width="46" height="10" rx="2" fill="#1a3856"/>
+    <circle cx="1392" cy="394" r="62" fill="url(#lamp)"/>
+    <circle cx="1392" cy="394" r="16" fill="#fff3d8"/>
+
+    <rect x="856" y="356" width="8" height="244" fill="#0d1f33"/>
+    <rect x="838" y="350" width="44" height="10" rx="2" fill="#1a3856"/>
+    <circle cx="860" cy="366" r="66" fill="url(#lamp)"/>
+    <circle cx="860" cy="366" r="17" fill="#fff3d8"/>
+  </g>
+
+  <!-- مفصل‌بندی بتن آپرون -->
+  <g stroke="#7ea1c7" stroke-width="1.6" opacity=".16" fill="none">
+    <path d="M0 620 L1600 620"/>
+    <path d="M0 672 L1600 672"/>
+    <path d="M0 740 L1600 740"/>
+    <path d="M0 824 L1600 824"/>
+    <path d="M800 584 L800 900"/>
+    <path d="M560 584 L230 900"/>
+    <path d="M390 584 L-120 900"/>
+    <path d="M1040 584 L1370 900"/>
+    <path d="M1210 584 L1720 900"/>
+  </g>
+  <!-- خطوط تاکسی‌وی و علامت‌ها -->
+  <g opacity=".38">
+    <path d="M60 780 L420 780" stroke="#d8b768" stroke-width="7" stroke-dasharray="46 26"/>
+    <path d="M1180 700 L1560 700" stroke="#cdd6e0" stroke-width="5" stroke-dasharray="40 30"/>
+    <path d="M760 832 L840 832" stroke="#d8b768" stroke-width="6"/>
+  </g>
+  <!-- بازتاب نور روی بتن -->
+  <ellipse cx="330" cy="700" rx="380" ry="90" fill="#ffcf94" opacity=".07"/>
+  <ellipse cx="1280" cy="690" rx="360" ry="86" fill="#a5ccff" opacity=".06"/>
+  <ellipse cx="880" cy="650" rx="300" ry="70" fill="#cfe2ff" opacity=".05"/>
+
+  <!-- سایهٔ نرم وینیت -->
+  <rect width="1600" height="900" fill="url(#vig)"/>
+</svg>

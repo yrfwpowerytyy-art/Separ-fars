@@ -1,0 +1,18 @@
+
+== before 844x390@1 open=27163ms ==
+first-view {"calls":193,"tris":21534,"geo":203,"tex":12,"prog":11,"envMeshes":14,"envTris":7796,"weaponMeshes":177,"dpr":1,"quality":"high","shadow":true,"shadowMap":1024}
+weapons f14:193c/177m/64mat/13316t mig29:190c/174m/63mat/13120t f4:195c/179m/64mat/12604t su24:200c/184m/62mat/13156t kowsar:182c/166m/62mat/12592t fattah:51c/36m/21mat/3832t kheibar:50c/35m/21mat/3816t emad:57c/42m/22mat/4940t sejjil:66c/51m/25mat/6288t soumar:47c/32m/18mat/3524t ym3:53c/38m/9mat/4026t maham1:83c/68m/11mat/12894t maham2:94c/79m/10mat/12458t maham3:77c/62m/11mat/12960t sadaf2:84c/69m/12mat/13990t
+switchMs f14:31737.1 mig29:502.4 f4:472.2 su24:464.7 kowsar:454.8 fattah:145.8 kheibar:115.4 emad:136.7 sejjil:156.1 soumar:173.1 ym3:95.3 maham1:156.9 maham2:163.1 maham3:242.5 sadaf2:112.4
+frames(auto on) {"n":12,"median":200,"p95":216.7} frames/400ms(no input) 2 autoOff frames/800ms 4 mem {"usedJSHeapMB":14.8,"totalJSHeapMB":26.9}
+
+== before 844x390@2 open=11724ms ==
+first-view {"calls":193,"tris":21534,"geo":203,"tex":12,"prog":11,"envMeshes":14,"envTris":7796,"weaponMeshes":177,"dpr":1.65,"quality":"high","shadow":true,"shadowMap":1024}
+weapons f14:193c/177m/64mat/13316t mig29:190c/174m/63mat/13120t f4:195c/179m/64mat/12604t su24:200c/184m/62mat/13156t kowsar:182c/166m/62mat/12592t fattah:51c/36m/21mat/3832t kheibar:50c/35m/21mat/3816t emad:57c/42m/22mat/4940t sejjil:66c/51m/25mat/6288t soumar:47c/32m/18mat/3524t ym3:53c/38m/9mat/4026t maham1:83c/68m/11mat/12894t maham2:94c/79m/10mat/12458t maham3:77c/62m/11mat/12960t sadaf2:84c/69m/12mat/13990t
+switchMs f14:70908.6 mig29:698.4 f4:645.1 su24:593.8 kowsar:612.6 fattah:123.5 kheibar:109.1 emad:121.8 sejjil:118.9 soumar:146.7 ym3:94.1 maham1:122.2 maham2:152.3 maham3:185.2 sadaf2:106.3
+frames(auto on) {"n":7,"median":333.2,"p95":383.3} frames/400ms(no input) 1 autoOff frames/800ms 4 mem {"usedJSHeapMB":15.8,"totalJSHeapMB":32.4}
+
+== before 1280x720@1 open=3834ms ==
+first-view {"calls":193,"tris":21534,"geo":203,"tex":12,"prog":11,"envMeshes":14,"envTris":7796,"weaponMeshes":177,"dpr":1,"quality":"high","shadow":true,"shadowMap":1024}
+weapons f14:193c/177m/64mat/13316t mig29:190c/174m/63mat/13120t f4:195c/179m/64mat/12604t su24:200c/184m/62mat/13156t kowsar:182c/166m/62mat/12592t fattah:51c/36m/21mat/3832t kheibar:50c/35m/21mat/3816t emad:57c/42m/22mat/4940t sejjil:66c/51m/25mat/6288t soumar:47c/32m/18mat/3524t ym3:53c/38m/9mat/4026t maham1:83c/68m/11mat/12894t maham2:94c/79m/10mat/12458t maham3:77c/62m/11mat/12960t sadaf2:84c/69m/12mat/13990t
+switchMs f14:23170.1 mig29:674.8 f4:614.6 su24:718.4 kowsar:618.1 fattah:118.3 kheibar:115.1 emad:135.2 sejjil:117.3 soumar:196.2 ym3:87.8 maham1:109 maham2:140.8 maham3:161.3 sadaf2:128.1
+frames(auto on) {"n":6,"median":433.2,"p95":466.7} frames/400ms(no input) 0 autoOff frames/800ms 2 mem {"usedJSHeapMB":13.8,"totalJSHeapMB":24.4}
