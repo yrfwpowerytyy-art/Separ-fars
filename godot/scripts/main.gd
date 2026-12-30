@@ -7,6 +7,7 @@ const Widgets = preload("res://scripts/widgets.gd")
 const StageScript = preload("res://scripts/stage_3d.gd")
 const MenuScript = preload("res://scripts/menu_screen.gd")
 const ArmoryScript = preload("res://scripts/armory_screen.gd")
+const WarmAssets = preload("res://scripts/warm_assets.gd")
 
 const Q_CAPS := {"low": Vector2i(768, 432), "med": Vector2i(1024, 576), "high": Vector2i(1280, 720)}
 const Q_ORDER := ["low", "med", "high"]
@@ -47,6 +48,9 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_detect_reduced_motion()
+	# Warm asset references so Godot includes GLBs in export
+	var _warm = WarmAssets.new()
+	add_child(_warm)
 
 	_menu = MenuScript.new()
 	_menu.name = "MenuScreen"
