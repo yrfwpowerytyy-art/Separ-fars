@@ -2,11 +2,13 @@ extends Control
 ## 3D Hangar stage with free camera rotation.
 ## Replaces the static stage.gd.
 
-const FOCUS_LEFT := 166.0
-const FOCUS_RIGHT_PAD := 52.0
-const FOCUS_TOP := 30.0
-const FOCUS_BOTTOM_PAD := 66.0
+const FOCUS_LEFT := 168.0
+const FOCUS_RIGHT_PAD := 50.0
+const FOCUS_TOP := 62.0
+const FOCUS_BOTTOM_PAD := 108.0
 const FIT_MARGIN := 1.0
+const WEAPON_TARGET_SIZE := 3.6
+const STEEL_DIR := "res://raw/materials/black_steel/"
 
 var _viewport: SubViewport
 var _tex: TextureRect
@@ -37,9 +39,14 @@ var _drag_last: Vector2 = Vector2.ZERO
 
 var last_load_ms: float = 0.0
 var hangar_load_ms: float = 0.0
+var _steel_mat: StandardMaterial3D
+var _glass_mat: StandardMaterial3D
+var _dark_mat: StandardMaterial3D
 
 
 func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
 	_build_viewport()
 	_build_world()
 	_load_hangar()
@@ -71,26 +78,36 @@ func _build_world() -> void:
 	_camera.current = true
 	_pivot.add_child(_camera)
 	_env = WorldEnvironment.new()
+	_env.environment = _build_environment()
 	_viewport.add_child(_env)
-	# Lights
+	# Lights — three-point studio rig around the (normalised, origin-centred) weapon
 	_light_key = DirectionalLight3D.new()
-	_light_key.light_color = Color("fff3e2")
-	_light_key.light_energy = 0.95
+	_light_key.light_color = Color("fff0dc")
+	_light_key.light_energy = 1.35
+	_light_key.rotation_degrees = Vector3(-46.0, -34.0, 0.0)
 	_light_key.shadow_enabled = true
+	_light_key.directional_shadow_max_distance = 26.0
 	_viewport.add_child(_light_key)
 	_light_fill = DirectionalLight3D.new()
-	_light_fill.light_color = Color("b9c9d6")
-	_light_fill.light_energy = 0.26
+	_light_fill.light_color = Color("a9c3dd")
+	_light_fill.light_energy = 0.55
+	_light_fill.rotation_degrees = Vector3(-18.0, 138.0, 0.0)
 	_viewport.add_child(_light_fill)
 	_light_door = OmniLight3D.new()
-	_light_door.light_color = Color("ffd6a0")
-	_light_door.light_energy = 1.7
-	_light_door.omni_range = 17.0
+	_light_door.light_color = Color("ffcf96")
+	_light_door.light_energy = 2.2
+	_light_door.omni_range = 20.0
+	_light_door.omni_attenuation = 1.4
+	_light_door.position = Vector3(4.5, 2.4, 4.5)
 	_viewport.add_child(_light_door)
 	_light_spot = SpotLight3D.new()
-	_light_spot.light_color = Color("fff2df")
-	_light_spot.light_energy = 2.0
-	_light_spot.spot_range = 16.0
+	_light_spot.light_color = Color("fff4e4")
+	_light_spot.light_energy = 4.0
+	_light_spot.spot_range = 24.0
+	_light_spot.spot_angle = 34.0
+	_light_spot.spot_attenuation = 1.2
+	_light_spot.position = Vector3(-2.0, 4.6, 5.6)
+	_light_spot.look_at_from_position(_light_spot.position, Vector3(0, 0, 0), Vector3.UP)
 	_viewport.add_child(_light_spot)
 	_contact = MeshInstance3D.new()
 	_contact.mesh = PlaneMesh.new()
@@ -98,13 +115,131 @@ func _build_world() -> void:
 	var sm := StandardMaterial3D.new()
 	sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	sm.albedo_color = Color(1, 1, 1, 0.72)
+	sm.albedo_color = Color(0, 0, 0, 0.0)
 	sm.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_contact.material_override = sm
 	_contact.position = Vector3(0, -1.388, 0)
 	_contact.scale = Vector3(4, 1, 4)
 	_contact.visible = false
 	_viewport.add_child(_contact)
+
+
+func _build_environment() -> Environment:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("#080a09")
+	# Studio-like sky for metallic reflections (the hangar itself fills most of the frame)
+	var sky := Sky.new()
+	var sm := ProceduralSkyMaterial.new()
+	sm.sky_top_color = Color("#1a2026")
+	sm.sky_horizon_color = Color("#7d7568")
+	sm.ground_horizon_color = Color("#34332d")
+	sm.ground_bottom_color = Color("#070908")
+	sm.sky_curve = 0.18
+	sm.ground_curve = 0.08
+	sm.sun_angle_max = 6.0
+	sm.sun_curve = 0.1
+	sky.sky_material = sm
+	sky.radiance_size = Sky.RADIANCE_SIZE_128
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.62
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 1.05
+	env.tonemap_white = 1.25
+	return env
+
+
+func _raw_image_texture(path: String, mipmaps: bool = true) -> ImageTexture:
+	var bytes := FileAccess.get_file_as_bytes(path)
+	var img := Image.new()
+	var err := ERR_UNAVAILABLE
+	var ext := path.get_extension().to_lower()
+	if ext == "png":
+		err = img.load_png_from_buffer(bytes)
+	elif ext == "webp":
+		err = img.load_webp_from_buffer(bytes)
+	elif ext == "jpg" or ext == "jpeg":
+		err = img.load_jpg_from_buffer(bytes)
+	if err != OK:
+		push_warning("stage texture failed: %s" % path)
+		return null
+	if mipmaps:
+		img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+
+func _steel_material() -> StandardMaterial3D:
+	if _steel_mat != null:
+		return _steel_mat
+	var m := StandardMaterial3D.new()
+	m.resource_name = "BlackScratchedSteel"
+	m.albedo_texture = _raw_image_texture(STEEL_DIR + "albedo.png")
+	m.normal_enabled = true
+	m.normal_texture = _raw_image_texture(STEEL_DIR + "normal.png")
+	m.normal_scale = 0.85
+	var orm := _raw_image_texture(STEEL_DIR + "orm.png")
+	m.roughness = 1.0
+	m.roughness_texture = orm
+	m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+	m.metallic = 1.0
+	m.metallic_texture = orm
+	m.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_BLUE
+	m.ao_enabled = true
+	m.ao_texture = orm
+	m.ao_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+	m.ao_light_affect = 0.35
+	m.uv1_triplanar = true
+	m.uv1_triplanar_sharpness = 3.0
+	m.uv1_scale = Vector3(0.72, 0.72, 0.72)
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	_steel_mat = m
+	return m
+
+
+func _glass_material() -> StandardMaterial3D:
+	if _glass_mat != null:
+		return _glass_mat
+	var m := StandardMaterial3D.new()
+	m.resource_name = "CanopyGlass"
+	m.albedo_color = Color(0.045, 0.075, 0.095)
+	m.metallic = 0.92
+	m.roughness = 0.06
+	m.metallic_specular = 0.85
+	_glass_mat = m
+	return m
+
+
+func _dark_material() -> StandardMaterial3D:
+	if _dark_mat != null:
+		return _dark_mat
+	var m := StandardMaterial3D.new()
+	m.resource_name = "DarkSteel"
+	m.albedo_color = Color(0.018, 0.019, 0.022)
+	m.metallic = 0.72
+	m.roughness = 0.46
+	_dark_mat = m
+	return m
+
+
+func _apply_stage_materials(node: Node) -> void:
+	if node is MeshInstance3D:
+		var mi := node as MeshInstance3D
+		if mi.mesh != null:
+			for si in mi.mesh.get_surface_count():
+				var src: Material = mi.mesh.surface_get_material(si)
+				if src == null:
+					continue
+				var nm := src.resource_name
+				if nm.begins_with("SP_Body"):
+					mi.mesh.surface_set_material(si, _steel_material())
+				elif nm.begins_with("SP_Glass"):
+					mi.mesh.surface_set_material(si, _glass_material())
+				elif nm.begins_with("SP_Dark"):
+					mi.mesh.surface_set_material(si, _dark_material())
+	for c in node.get_children():
+		_apply_stage_materials(c)
 
 
 func _load_hangar() -> void:
@@ -144,19 +279,41 @@ func _fit_distance(pts: PackedVector3Array) -> float:
 	var tH: float = tV * asp
 	var ax: float = fw * tH
 	var ay: float = fh * tV
+	# Camera basis at the current orbit angles (identity zoom / tilt)
+	var cp := cos(_phi)
+	var u := Vector3(-cp * cos(_theta), sin(_phi), cp * sin(_theta)).normalized()
+	var r := Vector3(u.z, 0.0, -u.x).normalized()
+	var up_c := u.cross(r).normalized()
 	var D := 1.2
-	var max_x := 0.0
-	var max_y := 0.0
 	for p in pts:
-		var px := absf(p.x)
-		var py := absf(p.y)
-		var pz := p.z
-		D = maxf(D, pz + px / ax)
-		D = maxf(D, pz + py / ay)
-		max_x = maxf(max_x, px)
-		max_y = maxf(max_y, py)
-	D = maxf(D, maxf(1.2, maxf(max_x * 0.7, max_y * 0.7)))
-	return clampf(D, 1.2, 9.0)
+		var along := p.dot(u)
+		D = maxf(D, along + absf(p.dot(r)) / ax)
+		D = maxf(D, along + absf(p.dot(up_c)) / ay)
+	return clampf(D, 1.2, 40.0)
+
+
+func _camera_axes() -> Array:
+	var cp := cos(_phi)
+	var u := Vector3(-cp * cos(_theta), sin(_phi), cp * sin(_theta)).normalized()
+	var r := Vector3(u.z, 0.0, -u.x).normalized()
+	return [u, r, u.cross(r).normalized()]
+
+
+func _compute_pan(d: float) -> Vector3:
+	# Shift the view so the model is centred inside the focus rect rather than
+	# the raw screen centre (the UI panels and top/bottom bars are asymmetric).
+	var fr := _focus_rect()
+	var fc := fr.position + fr.size * 0.5
+	var w := maxf(1.0, self.size.x)
+	var h := maxf(1.0, self.size.y)
+	var dx := (fc.x - w * 0.5) / (w * 0.5)
+	var dy := (h * 0.5 - fc.y) / (h * 0.5)
+	var tV := tan(deg_to_rad(28.0 * 0.5))
+	var tH := tV * float(_px.x) / float(_px.y)
+	var axes := _camera_axes()
+	var r: Vector3 = axes[1]
+	var up_c: Vector3 = axes[2]
+	return -r * (dx * d * tH) - up_c * (dy * d * tV)
 
 
 func set_active(v: bool) -> void:
@@ -183,6 +340,7 @@ func _apply_quality() -> void:
 func set_px_size(px: Vector2i) -> void:
 	_px = Vector2i(clampi(px.x, 160, 2560), clampi(px.y, 90, 1440))
 	_viewport.size = _px
+	_look_target = _compute_pan(_fit_base)
 	_apply_camera()
 	request_render()
 
@@ -213,11 +371,46 @@ func show_weapon(w: Dictionary) -> void:
 		push_warning("weapon %s failed: %s" % [id, err])
 		return
 	var scene := doc.generate_scene(state)
-	_weapon = scene as Node3D
+	if scene == null:
+		return
+	_apply_stage_materials(scene)
+	# Measure raw bounds (all vertices, in scene space)
+	var raw_meshes: Array = []
+	_collect_meshes(scene, scene.transform if scene is Node3D else Transform3D.IDENTITY, raw_meshes)
+	var mn := Vector3(INF, INF, INF)
+	var mx := Vector3(-INF, -INF, -INF)
+	for item in raw_meshes:
+		var rmi: MeshInstance3D = item[0]
+		var rxf: Transform3D = item[1]
+		var rm: Mesh = rmi.mesh
+		for si in rm.get_surface_count():
+			var arr := rm.surface_get_arrays(si)
+			if arr.size() > 0 and arr[0] is PackedVector3Array:
+				for v in (arr[0] as PackedVector3Array):
+					var p := rxf * v
+					mn = mn.min(p)
+					mx = mx.max(p)
+	if mn.x > mx.x:
+		mn = Vector3(-1, -1, -1)
+		mx = Vector3(1, 1, 1)
+	# Normalise every weapon to the same display size around the origin so that
+	# camera framing, lighting and contact positioning are consistent.
+	var centre := (mn + mx) * 0.5
+	var dims := mx - mn
+	var max_dim := maxf(dims.x, maxf(dims.y, dims.z))
+	var s := WEAPON_TARGET_SIZE / maxf(max_dim, 0.001)
+	var cat := str(w.get("category", ""))
+	var holder := Node3D.new()
+	holder.name = "WeaponHolder"
+	holder.add_child(scene)
+	holder.scale = Vector3.ONE * s
+	holder.rotation = _display_pose(cat)
+	holder.position = -centre * s
+	_weapon = holder
 	_pivot.add_child(_weapon)
-	# Measure
+	# Measure normalised bounds for camera fit
 	var meshes: Array = []
-	_collect_meshes(_weapon, Transform3D.IDENTITY, meshes)
+	_collect_meshes(_weapon, _weapon.transform, meshes)
 	var pts := PackedVector3Array()
 	for item in meshes:
 		var mi: MeshInstance3D = item[0]
@@ -226,18 +419,28 @@ func show_weapon(w: Dictionary) -> void:
 		for si in m.get_surface_count():
 			var arr := m.surface_get_arrays(si)
 			if arr.size() > 0 and arr[0] is PackedVector3Array:
-				var verts: PackedVector3Array = arr[0]
-				for vi in range(0, verts.size(), 32):
-					pts.append(xf * verts[vi])
+				for v in (arr[0] as PackedVector3Array):
+					pts.append(xf * v)
 	_fit_base = _fit_distance(pts)
-	_look_target = Vector3.ZERO
-	_tilt = -0.118 if str(w.get("category", "")) == "missiles" else (-0.035 if str(w.get("category", "")) == "fighters" else 0.0)
+	_look_target = _compute_pan(_fit_base)
+	_tilt = 0.0
 	_pivot.position = Vector3.ZERO
-	_pivot.rotation = Vector3(_tilt, 0, 0)
+	_pivot.rotation = Vector3.ZERO
 	_apply_camera()
 	_apply_contact()
+	request_render()
 	last_load_ms = float(Time.get_ticks_msec() - t0)
 	print("[stage] weapon %s ready in %d ms (dist %.2f)" % [id, int(last_load_ms), _fit_base])
+
+
+func _display_pose(cat: String) -> Vector3:
+	# Models are exported with nose on +Z, wings on X, top on +Y.
+	# Pose them for a three-quarter hero view from the current camera orbit.
+	if cat == "fighters":
+		return Vector3(-0.12, -0.30, -0.52)
+	if cat == "missiles":
+		return Vector3(-0.50, 1.45, 0.35)
+	return Vector3(0.0, 0.0, 0.0)
 
 
 func _collect_meshes(node: Node, xf: Transform3D, out: Array) -> void:
