@@ -66,6 +66,11 @@ jobs:
           } >> $GITHUB_ENV
           ls -lh $HOME/release.keystore
 
+      - name: Import Assets
+        run: |
+          cd godot
+          godot --headless --path . --audio-driver Dummy --import --quit-after-import || true
+
       - name: Export APK
         run: |
           cd godot
