@@ -10,104 +10,68 @@ on:
 jobs:
   build-apk:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      
-      - name: Setup Godot 4.7.2
+
+      - name: Setup Godot 4.8
         run: |
-          wget -q https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
-          unzip -q Godot_v4.7.2-stable_linux.x86_64.zip
-          chmod +x Godot_v4.7.2-stable_linux.x86_64
-          mv Godot_v4.7.2-stable_linux.x86_64 /usr/local/bin/godot
-      
+          wget -q https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q Godot_v4.8-stable_linux.x86_64.zip
+          chmod +x Godot_v4.8-stable_linux.x86_64
+          sudo mv Godot_v4.8-stable_linux.x86_64 /usr/local/bin/godot
+          godot --version
+
       - name: Download Android Export Templates
         run: |
-          wget -q https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz
-          unzip -q Godot_v4.7.2-stable_export_templates.tpz
-          mkdir -p ~/.local/share/godot/export_templates/4.7.2.stable
-          mv templates/* ~/.local/share/godot/export_templates/4.7.2.stable/
-      
-      - name: Setup Android Build Tools
+          wget -q https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz
+          unzip -q Godot_v4.8-stable_export_templates.tpz
+          mkdir -p ~/.local/share/godot/export_templates/4.8.stable
+          mv templates/* ~/.local/share/godot/export_templates/4.8.stable/
+          ls -lh ~/.local/share/godot/export_templates/4.8.stable/android_*.apk
+
+      - name: Setup JDK 17
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq openjdk-17-jdk-headless
+          echo "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64" >> $GITHUB_ENV
+          /usr/lib/jvm/java-17-openjdk-amd64/bin/java -version
+
+      - name: Setup Android SDK
+        run: |
           wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
           unzip -q commandlinetools-linux-11076708_latest.zip
-          mkdir -p android-sdk/cmdline-tools
-          mv cmdline-tools android-sdk/cmdline-tools/latest
-          export ANDROID_HOME=$(pwd)/android-sdk
-          export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools
-          yes | sdkmanager --licenses > /dev/null 2>&1
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
-      
-      - name: Configure Export Preset
+          mkdir -p $HOME/android-sdk/cmdline-tools
+          mv cmdline-tools $HOME/android-sdk/cmdline-tools/latest
+          export ANDROID_HOME=$HOME/android-sdk
+          echo "ANDROID_HOME=$HOME/android-sdk" >> $GITHUB_ENV
+          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          yes | sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.1.0" > /dev/null
+          ls $ANDROID_HOME/build-tools/36.1.0/apksigner
+          ls $ANDROID_HOME/platforms/android-36 > /dev/null
+          ls $ANDROID_HOME/platform-tools/adb
+
+      - name: Generate Keystore
         run: |
-          cat > export_presets.cfg << 'EOF'
-          [preset.0]
-          name="Android"
-          platform="Android"
-          runnable=true
-          dedicated_server=false
-          custom_features=""
-          export_filter="all_resources"
-          include_filter=""
-          exclude_filter=""
-          export_path="separ-pars.apk"
-          encryption_include_filters=""
-          encryption_exclude_filters=""
-          encrypt_pck=false
-          encrypt_directory=false
-          script_export_mode=1
-          script_encryption_key=""
-          
-          [preset.0.options]
-          custom_template/debug=""
-          custom_template/release=""
-          gradle_build/use_gradle_build=true
-          gradle_build/export_format=0
-          gradle_build/min_sdk="24"
-          gradle_build/target_sdk="34"
-          gradle_build/gradle_version=""
-          architecture/armeabi-v7a=false
-          architecture/arm64-v8a=true
-          architecture/x86=false
-          architecture/x86_64=false
-          package/unique_name="com.separpars.game"
-          package/version/code=7
-          package/version/name="0.7"
-          package/signed=true
-          package/app_name="سپرِ پارس"
-          launcher_icons/main_192x192=""
-          launcher_icons/adaptive_foreground_432x432=""
-          launcher_icons/adaptive_background_432x432=""
-          graphics/3d_rendering/rendering_method="gl_compatibility"
-          graphics/3d_rendering/rendering_method.mobile="gl_compatibility"
-          graphics/opengl_debug=false
-          xr_features/xr_mode=0
-          screen/immersive_mode=true
-          screen/support_small=true
-          screen/support_normal=true
-          screen/support_large=true
-          screen/support_xlarge=true
-          user_data_backup/allow=false
-          command_line/extra_args=""
-          apk_expansion/enable=false
-          apk_expansion/SALT=""
-          apk_expansion/public_key=""
-          permissions/access_network_state=false
-          permissions/internet=false
-          permissions/vibrate=true
-          EOF
-          cp export_presets.cfg godot/
-      
+          keytool -genkeypair -v -keystore $HOME/release.keystore -alias separpars -keyalg RSA -keysize 2048 -validity 10000 -storepass separpars123 -keypass separpars123 -dname "CN=Separ Pars, O=SeparPars, C=IR" > /dev/null 2>&1
+          {
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/release.keystore"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=separpars"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=separpars123"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/release.keystore"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=separpars"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=separpars123"
+          } >> $GITHUB_ENV
+          ls -lh $HOME/release.keystore
+
       - name: Export APK
         run: |
           cd godot
           godot --headless --path . --audio-driver Dummy --export-release Android ../separ-pars.apk
           ls -lh ../separ-pars.apk
-      
+
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
